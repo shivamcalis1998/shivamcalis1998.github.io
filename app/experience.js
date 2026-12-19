@@ -2677,63 +2677,13 @@ function startExperience(els) {
     if (au.ctx) au.ctx.close();
   });
 
-  /* =================== interactions: cursor, kinetic type, timeline =================== */
-  var ring = doc.querySelector("[data-cursor]"),
-    dot = doc.querySelector("[data-cursor-dot]");
-  var cur = { x: -100, y: -100, label: "" };
-  var labelFor = function (el) {
-    if (!el) return "";
-    var hit = el.closest
-      ? el.closest("[data-cursor-label], a, button, input, select, textarea")
-      : null;
-    if (!hit) return "";
-    var l = hit.getAttribute("data-cursor-label");
-    if (l != null) return l;
-    if (hit.tagName === "A" && hit.getAttribute("target") === "_blank")
-      return "Open";
-    return "";
+  // Keep audio feedback independent of the native pointer.
+  const onHover = (event) => {
+    if (fine && event.target.closest("a,button,input,select,textarea"))
+      sfx("hover");
   };
-  var onOver = function (e) {
-    if (!fine) return;
-    var l = labelFor(e.target);
-    var interactive = !!(
-      e.target.closest &&
-      e.target.closest(
-        "a, button, input, select, textarea, [data-cursor-label]",
-      )
-    );
-    cur.hot = interactive;
-    if (l !== cur.label) {
-      cur.label = l;
-      self.setState({ cursorLabel: l });
-    }
-    if (interactive) sfx("hover");
-  };
-  doc.addEventListener("pointerover", onOver);
-  this._cleanups.push(function () {
-    doc.removeEventListener("pointerover", onOver);
-  });
-  var moveCursor = function (dt) {
-    if (!fine || !ring || !dot || !mouse.seen) return;
-    var k = dt > 0 ? 1 - Math.pow(0.8, dt * 60) : 1;
-    cur.x += (mouse.cx - cur.x) * k;
-    cur.y += (mouse.cy - cur.y) * k;
-    var sc2 = cur.label ? 2.2 : cur.hot ? 1.5 : 1;
-    cur.s =
-      (cur.s || 1) +
-      (sc2 - (cur.s || 1)) * (dt > 0 ? 1 - Math.pow(0.82, dt * 60) : 1);
-    ring.style.opacity = "1";
-    dot.style.opacity = cur.label || cur.hot ? "0" : "1";
-    var sz = 38 * cur.s;
-    ring.style.width = sz.toFixed(1) + "px";
-    ring.style.height = sz.toFixed(1) + "px";
-    ring.style.margin =
-      (-sz / 2).toFixed(1) + "px 0 0 " + (-sz / 2).toFixed(1) + "px";
-    ring.style.transform =
-      "translate3d(" + cur.x.toFixed(1) + "px," + cur.y.toFixed(1) + "px,0)";
-    dot.style.transform =
-      "translate3d(" + mouse.cx + "px," + mouse.cy + "px,0)";
-  };
+  doc.addEventListener("pointerover", onHover);
+  this._cleanups.push(() => doc.removeEventListener("pointerover", onHover));
   // kinetic hero name: variable weight swells toward the cursor
   var letters = Array.prototype.slice
     .call(doc.querySelectorAll("[data-kin] .kl"))
@@ -3009,7 +2959,6 @@ function startExperience(els) {
     story.p += (story.target - story.p) * (1 - Math.pow(0.86, dt * 60));
     if (Math.abs(story.target - story.p) < 0.0005) story.p = story.target;
     syncUI(story.p, now);
-    moveCursor(dt);
     kinetic(dt);
     var hidden =
       doc.hidden ||

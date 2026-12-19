@@ -211,10 +211,7 @@ a:hover {
   #home {
     min-height: max(760px, 100svh) !important;
   }
-  [data-cursor],
-  [data-cursor-dot] {
-    display: none !important;
-  }
+
   .pin-head {
     display: none !important;
   }
@@ -539,14 +536,7 @@ button.nav-burger {
 [data-tl-track]::-webkit-scrollbar {
   display: none;
 }
-[data-cursor-dot] {
-  display: none;
-}
-@media (hover: none) {
-  [data-cursor] {
-    display: none;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .drawer,
   .drawer-backdrop {
@@ -619,8 +609,5 @@ html {
   *::after {
     transition: none !important;
     animation: none !important;
-  }
-  [data-cursor] {
-    display: none !important;
   }
 }

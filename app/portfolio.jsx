@@ -25,7 +25,6 @@ export default class Portfolio extends Component {
     aiInput: "",
     aiBusy: false,
     sound: false,
-    cursorLabel: "",
     toast: "",
     mapFull: false,
     ovTop: 0,
@@ -96,8 +95,6 @@ export default class Portfolio extends Component {
         <UI.Toast v={v} />
         <UI.TransitionCanvas v={v} />
         <UI.Loader v={v} />
-        <UI.Cursor v={v} />
-        <UI.CursorDot />
         <Experience owner={this} />
       </div>
     );
@@ -250,8 +247,6 @@ export default class Portfolio extends Component {
       soundOff: !st.sound,
       soundLabel: st.sound ? messages.soundOn : messages.soundOff,
       toggleSound: this._h.toggleSound,
-      cursorLabel: st.cursorLabel || "",
-      hasCursorLabel: !!st.cursorLabel,
       toast: st.toast || "",
       toastOn: st.toast ? 1 : 0,
       ecoHas: !!eco,

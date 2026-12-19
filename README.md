@@ -15,16 +15,13 @@ Run `npm run lint`, `npm run typecheck`, and `npm run build` before release. The
 
 The contact form opens a prefilled draft in the visitor's mail app. The visitor sends it there. The assistant answers from the local knowledge base. Neither feature requires server credentials.
 
-## Content checklist
+## Updating project links and images
 
-Edit `app/data.js`. Repeated placeholder text may need distinct values for different projects.
+The original portrait appears in About. Career and education details come from the supplied resume. The Fluid AI demo button opens the company booking page. Nykaa and Disney+ use archived previews because their previous deployments returned 404. Their code buttons open the original repositories. City weather is a new local implementation at /weather/ using Open-Meteo, with its React source available on the page.
 
-- [ ] In About and the terminal messages, replace [START] for Fluid AI and [END] for freelance work. Fill in both education years, [YOUR DEGREE] and [YOUR COLLEGE].
-- [ ] Replace [YOUR ROLE] and [YEAR] separately for PhysioFlow and Calisthenics Athlete OS.
-- [ ] Write Challenges & learnings for each featured project. Keep confidential Fluid AI details out of the FluidGPT notes.
-- [ ] Put images under `public/`, set the seven `pictures` paths beginning with / and update alt text. The slots are portrait, physioHero, anatomy, dashboard, athleteHero, formCoach and planner.
-- [ ] Replace profile links for GitHub, LinkedIn, Instagram and X / Twitter.
-- [ ] Add demo and source URLs for PhysioFlow and Athlete OS. Add demo and case study URLs for FluidGPT.
-- [ ] Add demo and code URLs for Nykaa clone, Hypergro video player, City weather forecast, Agriculture Farm, Disney+ clone and Destin clone.
+Set these optional fields in app/data.js when assets become available. Empty links and images stay hidden.
 
-The 22 URL fields in `links` feed 28 placements. Each placeholder remains # until a destination is provided.
+- PhysioFlow uses links.physioDemo, links.physioSource and pictures.physioHero, pictures.anatomy, pictures.dashboard.
+- Calisthenics Athlete OS uses links.athleteDemo, links.athleteSource and pictures.athleteHero, pictures.formCoach, pictures.planner.
+
+Put images under public/media, use a path beginning with /media/ for each src and update its alt text. Project metadata shows focus areas because the resume gives no project years.

@@ -17,7 +17,10 @@ function Picture({ slot }) {
       unoptimized
       src={slot.src}
       alt={slot.alt}
-      style={{ objectFit: "cover" }}
+      style={{
+        objectFit: "cover",
+        objectPosition: slot === pictures.portrait ? "60% top" : "center",
+      }}
     />
   ) : (
     slot.alt
@@ -143,7 +146,6 @@ export function Navigation({ v }) {
               rel={"noopener"}
               download={resumeFile}
               onClick={v.openResume}
-              data-cursor-label={"Resume"}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -559,217 +561,223 @@ export function Drawer({ v }) {
     </>
   );
 }
-export const Hero = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "heroRef"|"resumeUrl"|"openResume">} v */ function Hero(v) {
-  return (
-    <>
-      <section
-        id={"home"}
-        data-cursor-label={"Pulse"}
-        style={{
-          position: "relative",
-          minHeight: "min(900px, 100svh)",
-          marginTop: "calc(-1 * var(--navh))",
-          overflow: "hidden",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-end",
-        }}
-      >
-        <canvas
-          data-scene={"hero"}
-          ref={v.heroRef}
-          aria-hidden={"true"}
-          style={{
-            position: "absolute",
-            inset: "0",
-            width: "100%",
-            height: "100%",
-            display: "block",
-          }}
-        />
-        <div
-          aria-hidden={"true"}
-          style={{
-            position: "absolute",
-            left: "0",
-            right: "0",
-            bottom: "0",
-            height: "340px",
-            background:
-              "linear-gradient( 180deg, rgba(6, 6, 8, 0) 0%, rgba(6, 6, 8, 0.9) 100% )",
-            pointerEvents: "none",
-          }}
-        />
-        <div
-          data-hero-inner={""}
+export const Hero = memo(
+  /** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "heroRef"|"resumeUrl"|"openResume">} v */ function Hero(
+    v,
+  ) {
+    return (
+      <>
+        <section
+          id={"home"}
           style={{
             position: "relative",
-            maxWidth: "1440px",
-            width: "100%",
-            margin: "0 auto",
-            padding: "0 var(--pad) 60px",
+            minHeight: "min(900px, 100svh)",
+            marginTop: "calc(-1 * var(--navh))",
+            overflow: "hidden",
             display: "flex",
             flexDirection: "column",
-            gap: "30px",
-            pointerEvents: "none",
+            justifyContent: "flex-end",
           }}
         >
+          <canvas
+            data-scene={"hero"}
+            ref={v.heroRef}
+            aria-hidden={"true"}
+            style={{
+              position: "absolute",
+              inset: "0",
+              width: "100%",
+              height: "100%",
+              display: "block",
+            }}
+          />
           <div
-            data-hero-rise={""}
+            aria-hidden={"true"}
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              flexWrap: "wrap",
-              fontFamily: "var(--disp)",
-              fontSize: "clamp(20px, 2vw, 26px)",
-              fontWeight: "500",
-              letterSpacing: "-0.015em",
-              lineHeight: "1.25em",
+              position: "absolute",
+              left: "0",
+              right: "0",
+              bottom: "0",
+              height: "340px",
+              background:
+                "linear-gradient( 180deg, rgba(6, 6, 8, 0) 0%, rgba(6, 6, 8, 0.9) 100% )",
+              pointerEvents: "none",
             }}
-          >
-            <span style={{ color: "#b4b4c2" }}>{copy.Hero.HeyIMA}</span>
-            <span
-              style={{ display: "block", height: "1.25em", overflow: "hidden" }}
-            >
-              <span
-                className={"roles"}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  color: "#2ee6f6",
-                }}
-              >
-                <span style={{ height: "1.25em" }}>
-                  {copy.Hero.fullStackDeveloper}
-                </span>
-                <span style={{ height: "1.25em" }}>
-                  {copy.Hero.GenAIEngineer}
-                </span>
-                <span style={{ height: "1.25em" }}>
-                  {copy.Hero.agenticAIBuilder}
-                </span>
-                <span style={{ height: "1.25em" }}>
-                  {copy.Hero.fullStackDeveloper}
-                </span>
-              </span>
-            </span>
-          </div>
-          <h1
-            aria-label={copy.Hero.ShivamSwami}
-            style={{
-              margin: "0",
-              fontFamily: "var(--disp)",
-              fontWeight: "700",
-              fontSize: "clamp(54px, 12vw, 186px)",
-              lineHeight: "0.86",
-              letterSpacing: "-0.05em",
-              color: "#f2f2f6",
-            }}
-          >
-            <span
-              data-kin={""}
-              aria-hidden={"true"}
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                columnGap: "0.2em",
-                overflow: "hidden",
-                padding: "0.12em 0 0.06em",
-                margin: "-0.12em 0 -0.06em",
-              }}
-            >
-              {profile.name.split(" ").map((word, i) => (
-                <span style={{ display: "inline-flex" }} key={word}>
-                  {Array.from(word + (i ? "." : "")).map((ch, j) => (
-                    <span
-                      key={j}
-                      className="kl"
-                      style={ch === "." ? { color: "#2ee6f6" } : undefined}
-                    >
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          </h1>
+          />
           <div
-            data-hero-rise={""}
+            data-hero-inner={""}
             style={{
+              position: "relative",
+              maxWidth: "1440px",
+              width: "100%",
+              margin: "0 auto",
+              padding: "0 var(--pad) 60px",
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: "28px",
-              flexWrap: "wrap",
-              paddingTop: "26px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+              flexDirection: "column",
+              gap: "30px",
+              pointerEvents: "none",
             }}
           >
-            <p
-              style={{
-                margin: "0",
-                maxWidth: "540px",
-                fontSize: "18px",
-                lineHeight: "1.6",
-                color: "#b4b4c2",
-                textWrap: "pretty",
-              }}
-            >
-              {copy.Hero.IBuildReactInterfacesGenAIToolsAnd}
-            </p>
             <div
+              data-hero-rise={""}
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "22px",
+                gap: "10px",
                 flexWrap: "wrap",
+                fontFamily: "var(--disp)",
+                fontSize: "clamp(20px, 2vw, 26px)",
+                fontWeight: "500",
+                letterSpacing: "-0.015em",
+                lineHeight: "1.25em",
+              }}
+            >
+              <span style={{ color: "#b4b4c2" }}>{copy.Hero.HeyIMA}</span>
+              <span
+                style={{
+                  display: "block",
+                  height: "1.25em",
+                  overflow: "hidden",
+                }}
+              >
+                <span
+                  className={"roles"}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    color: "#2ee6f6",
+                  }}
+                >
+                  <span style={{ height: "1.25em" }}>
+                    {copy.Hero.fullStackDeveloper}
+                  </span>
+                  <span style={{ height: "1.25em" }}>
+                    {copy.Hero.GenAIEngineer}
+                  </span>
+                  <span style={{ height: "1.25em" }}>
+                    {copy.Hero.agenticAIBuilder}
+                  </span>
+                  <span style={{ height: "1.25em" }}>
+                    {copy.Hero.fullStackDeveloper}
+                  </span>
+                </span>
+              </span>
+            </div>
+            <h1
+              aria-label={copy.Hero.ShivamSwami}
+              style={{
+                margin: "0",
+                fontFamily: "var(--disp)",
+                fontWeight: "700",
+                fontSize: "clamp(54px, 12vw, 186px)",
+                lineHeight: "0.86",
+                letterSpacing: "-0.05em",
+                color: "#f2f2f6",
               }}
             >
               <span
-                className={"hide-sm"}
+                data-kin={""}
+                aria-hidden={"true"}
                 style={{
-                  fontFamily: "var(--mono)",
-                  fontSize: "12px",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  color: "#8e8e9c",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  columnGap: "0.2em",
+                  overflow: "hidden",
+                  padding: "0.12em 0 0.06em",
+                  margin: "-0.12em 0 -0.06em",
                 }}
               >
-                {copy.Hero.TouchTheCoreClickToPulse}
+                {profile.name.split(" ").map((word, i) => (
+                  <span style={{ display: "inline-flex" }} key={word}>
+                    {Array.from(word + (i ? "." : "")).map((ch, j) => (
+                      <span
+                        key={j}
+                        className="kl"
+                        style={ch === "." ? { color: "#2ee6f6" } : undefined}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                ))}
               </span>
-              <a
-                className={"btn-primary"}
-                href={v.resumeUrl}
-                target={"_blank"}
-                rel={"noopener"}
-                download={resumeFile}
-                onClick={v.openResume}
-                data-cursor-label={"Resume"}
+            </h1>
+            <div
+              data-hero-rise={""}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-end",
+                gap: "28px",
+                flexWrap: "wrap",
+                paddingTop: "26px",
+                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              <p
                 style={{
-                  pointerEvents: "auto",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  height: "60px",
-                  padding: "0 30px",
-                  borderRadius: "999px",
-                  background: "#2ee6f6",
-                  color: "#041014",
-                  fontWeight: "600",
-                  fontSize: "16px",
+                  margin: "0",
+                  maxWidth: "540px",
+                  fontSize: "18px",
+                  lineHeight: "1.6",
+                  color: "#b4b4c2",
+                  textWrap: "pretty",
                 }}
               >
-                {copy.Hero.ViewDownloadResume}
-                <span aria-hidden={"true"}>{copy.Hero.symbol}</span>
-              </a>
+                {copy.Hero.IBuildReactInterfacesGenAIToolsAnd}
+              </p>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "22px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <span
+                  className={"hide-sm"}
+                  style={{
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    color: "#8e8e9c",
+                  }}
+                >
+                  {copy.Hero.TouchTheCoreClickToPulse}
+                </span>
+                <a
+                  className={"btn-primary"}
+                  href={v.resumeUrl}
+                  target={"_blank"}
+                  rel={"noopener"}
+                  download={resumeFile}
+                  onClick={v.openResume}
+                  style={{
+                    pointerEvents: "auto",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    height: "60px",
+                    padding: "0 30px",
+                    borderRadius: "999px",
+                    background: "#2ee6f6",
+                    color: "#041014",
+                    fontWeight: "600",
+                    fontSize: "16px",
+                  }}
+                >
+                  {copy.Hero.ViewDownloadResume}
+                  <span aria-hidden={"true"}>{copy.Hero.symbol}</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </>
-  );
-});
+        </section>
+      </>
+    );
+  },
+);
 export const Marquee = memo(function Marquee() {
   return (
     <>
@@ -1029,282 +1037,105 @@ export const Marquee = memo(function Marquee() {
     </>
   );
 });
-export const About = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "tlPrev"|"tlNext">} v */ function About(v) {
-  return (
-    <>
-      <section
-        id={"about"}
-        style={{
-          padding: "clamp(96px, 11vw, 160px) var(--pad)",
-          scrollMarginTop: "60px",
-        }}
-      >
-        <div
+export const About = memo(
+  /** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "tlPrev"|"tlNext">} v */ function About(
+    v,
+  ) {
+    return (
+      <>
+        <section
+          id={"about"}
           style={{
-            maxWidth: "1312px",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "clamp(72px, 8vw, 120px)",
+            padding: "clamp(96px, 11vw, 160px) var(--pad)",
+            scrollMarginTop: "60px",
           }}
         >
           <div
             style={{
+              maxWidth: "1312px",
+              margin: "0 auto",
               display: "flex",
-              flexWrap: "wrap",
-              gap: "clamp(40px, 6vw, 96px)",
-              alignItems: "flex-start",
+              flexDirection: "column",
+              gap: "clamp(72px, 8vw, 120px)",
             }}
           >
             <div
-              className={"reveal-scale"}
               style={{
-                flex: "1 1 340px",
-                minWidth: "0",
-                maxWidth: "460px",
-                position: "relative",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "clamp(40px, 6vw, 96px)",
+                alignItems: "flex-start",
               }}
             >
               <div
-                data-picture-slot={""}
-                className={"portrait-slot"}
+                className={"reveal-scale"}
                 style={{
-                  width: "100%",
-                  aspectRatio: "4 / 5",
-                  borderRadius: "28px",
-                  background: "#101117",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "grid",
-                  placeItems: "center",
-                  color: "#8e8e9c",
-                  fontSize: "14px",
-                  overflow: "hidden",
+                  flex: "1 1 340px",
+                  minWidth: "0",
+                  maxWidth: "460px",
                   position: "relative",
                 }}
               >
-                {/* TODO: supply portrait in data.js */}
-                <Picture slot={pictures.portrait} />
-              </div>
-              <div
-                style={{
-                  position: "absolute",
-                  left: "20px",
-                  bottom: "20px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "10px 14px",
-                  borderRadius: "999px",
-                  background: "rgba(6, 6, 8, 0.72)",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  fontFamily: "var(--mono)",
-                  fontSize: "12px",
-                  letterSpacing: "0.04em",
-                  color: "#ececf1",
-                }}
-              >
-                <span
-                  aria-hidden={"true"}
+                <div
+                  data-picture-slot={""}
+                  className={"portrait-slot"}
                   style={{
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    background: "#2ee6f6",
+                    width: "100%",
+                    aspectRatio: "4 / 5",
+                    borderRadius: "28px",
+                    background:
+                      "radial-gradient(ellipse at 52% 36%, #23505c, #0a1922 63%, #090b12)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    display: "grid",
+                    placeItems: "center",
+                    color: "#8e8e9c",
+                    fontSize: "14px",
+                    overflow: "hidden",
+                    position: "relative",
                   }}
-                />
-                {copy.About.ShivamSwamiIndia}
+                >
+                  <Picture slot={pictures.portrait} />
+                </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "20px",
+                    bottom: "20px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    padding: "10px 14px",
+                    borderRadius: "999px",
+                    background: "rgba(6, 6, 8, 0.72)",
+                    backdropFilter: "blur(10px)",
+                    WebkitBackdropFilter: "blur(10px)",
+                    border: "1px solid rgba(255, 255, 255, 0.1)",
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.04em",
+                    color: "#ececf1",
+                  }}
+                >
+                  <span
+                    aria-hidden={"true"}
+                    style={{
+                      width: "6px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      background: "#2ee6f6",
+                    }}
+                  />
+                  {copy.About.ShivamSwamiIndia}
+                </div>
               </div>
-            </div>
-            <div
-              style={{
-                flex: "1.4 1 460px",
-                minWidth: "0",
-                display: "flex",
-                flexDirection: "column",
-                gap: "34px",
-                paddingTop: "8px",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--mono)",
-                  fontSize: "12px",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#8e8e9c",
-                }}
-              >
-                {copy.About.item01About}
-              </span>
-              <h2
-                className={"reveal-mask"}
-                style={{
-                  margin: "0",
-                  fontFamily: "var(--disp)",
-                  fontWeight: "500",
-                  fontSize: "clamp(34px, 3.9vw, 56px)",
-                  lineHeight: "1.06",
-                  letterSpacing: "-0.035em",
-                  textWrap: "balance",
-                }}
-              >
-                {copy.About.FromFullStackDevelopmentToGenAIIBu}{" "}
-                <span style={{ color: "#2ee6f6" }}>
-                  {copy.About.peopleMeetAI}
-                </span>
-              </h2>
               <div
-                className={"reveal"}
                 style={{
+                  flex: "1.4 1 460px",
+                  minWidth: "0",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "18px",
-                  fontSize: "17px",
-                  lineHeight: "1.7",
-                  color: "#b4b4c2",
-                  maxWidth: "620px",
-                }}
-              >
-                <p style={{ margin: "0" }}>
-                  {copy.About.IStartedByBuildingResponsiveWebsit}
-                </p>
-                <p style={{ margin: "0" }}>
-                  {copy.About.OutsideWorkIShipProductGradeSidePr}
-                </p>
-              </div>
-              <div
-                className={"reveal"}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    "repeat( auto-fit, minmax(min(140px, 100%), 1fr) )",
-                  gap: "1px",
-                  background: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                  marginTop: "6px",
-                }}
-              >
-                <div
-                  style={{
-                    background: "#060608",
-                    padding: "24px 22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--disp)",
-                      fontWeight: "600",
-                      fontSize: "40px",
-                      letterSpacing: "-0.04em",
-                      lineHeight: "1",
-                    }}
-                  >
-                    {copy.About.item2023}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
-                    {copy.About.StartedFreelancing}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    background: "#060608",
-                    padding: "24px 22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--disp)",
-                      fontWeight: "600",
-                      fontSize: "40px",
-                      letterSpacing: "-0.04em",
-                      lineHeight: "1",
-                    }}
-                  >
-                    {copy.About.item10}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
-                    {copy.About.PortfolioProjects}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    background: "#060608",
-                    padding: "24px 22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--disp)",
-                      fontWeight: "600",
-                      fontSize: "40px",
-                      letterSpacing: "-0.04em",
-                      lineHeight: "1",
-                    }}
-                  >
-                    {copy.About.item28}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
-                    {copy.About.PublicRepositories}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    background: "#060608",
-                    padding: "24px 22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--disp)",
-                      fontWeight: "600",
-                      fontSize: "40px",
-                      letterSpacing: "-0.04em",
-                      lineHeight: "1",
-                      color: "#2ee6f6",
-                    }}
-                  >
-                    {copy.About.item200}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
-                    {copy.About.DSAProblemsSolved}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "34px" }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-end",
-                gap: "24px",
-                flexWrap: "wrap",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
+                  gap: "34px",
+                  paddingTop: "8px",
                 }}
               >
                 <span
@@ -1316,1103 +1147,1325 @@ export const About = memo(/** @param {Pick<ReturnType<import("./portfolio").defa
                     color: "#8e8e9c",
                   }}
                 >
-                  {copy.About.CareerPathDragToExplore}
+                  {copy.About.item01About}
                 </span>
-                <h3
+                <h2
                   className={"reveal-mask"}
                   style={{
                     margin: "0",
                     fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "clamp(36px, 4vw, 56px)",
-                    lineHeight: "0.98",
-                    letterSpacing: "-0.04em",
+                    fontWeight: "500",
+                    fontSize: "clamp(34px, 3.9vw, 56px)",
+                    lineHeight: "1.06",
+                    letterSpacing: "-0.035em",
+                    textWrap: "balance",
                   }}
                 >
-                  {copy.About.ExperienceEducation}
-                </h3>
-              </div>
-              <div style={{ display: "flex", gap: "10px" }}>
-                <button
-                  type={"button"}
-                  onClick={v.tlPrev}
-                  aria-label={copy.About.PreviousEntry}
-                  className={""}
+                  {copy.About.FromFullStackDevelopmentToGenAIIBu}{" "}
+                  <span style={{ color: "#2ee6f6" }}>
+                    {copy.About.peopleMeetAI}
+                  </span>
+                </h2>
+                <div
+                  className={"reveal"}
                   style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    border: "1px solid rgba(255, 255, 255, 0.18)",
-                    background: "transparent",
-                    color: "#ececf1",
-                    fontSize: "18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  {copy.About.symbol}
-                </button>
-                <button
-                  type={"button"}
-                  onClick={v.tlNext}
-                  aria-label={copy.About.NextEntry}
-                  className={""}
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    border: "1px solid rgba(255, 255, 255, 0.18)",
-                    background: "transparent",
-                    color: "#ececf1",
-                    fontSize: "18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  {copy.About.symbol2}
-                </button>
-              </div>
-            </div>
-            <div style={{ position: "relative" }}>
-              <div
-                aria-hidden={"true"}
-                style={{
-                  position: "absolute",
-                  left: "0",
-                  right: "0",
-                  top: "7px",
-                  height: "1px",
-                  background: "rgba(255, 255, 255, 0.1)",
-                }}
-              />
-              <div
-                data-tl-line={""}
-                aria-hidden={"true"}
-                style={{
-                  position: "absolute",
-                  left: "0",
-                  right: "0",
-                  top: "7px",
-                  height: "1px",
-                  background:
-                    "linear-gradient( 90deg, #2ee6f6, rgba(46, 230, 246, 0.15) )",
-                  transformOrigin: "0 50%",
-                }}
-              />
-              <ol
-                data-tl-track={""}
-                data-cursor-label={"Drag"}
-                style={{
-                  position: "relative",
-                  margin: "0",
-                  padding: "0 0 8px",
-                  listStyle: "none",
-                  display: "flex",
-                  gap: "20px",
-                  overflowX: "auto",
-                  scrollSnapType: "x mandatory",
-                  scrollbarWidth: "none",
-                  cursor: "grab",
-                  userSelect: "none",
-                }}
-              >
-                <li
-                  style={{
-                    flex: "0 0 min(500px, 86%)",
-                    scrollSnapAlign: "start",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "22px",
+                    gap: "18px",
+                    fontSize: "17px",
+                    lineHeight: "1.7",
+                    color: "#b4b4c2",
+                    maxWidth: "620px",
                   }}
                 >
-                  <span
-                    aria-hidden={"true"}
-                    style={{
-                      width: "15px",
-                      height: "15px",
-                      borderRadius: "50%",
-                      background: "#2ee6f6",
-                      boxShadow: "0 0 0 6px rgba(46, 230, 246, 0.15)",
-                    }}
-                  />
+                  <p style={{ margin: "0" }}>
+                    {copy.About.IStartedByBuildingResponsiveWebsit}
+                  </p>
+                  <p style={{ margin: "0" }}>
+                    {copy.About.OutsideWorkIShipProductGradeSidePr}
+                  </p>
+                </div>
+                <div
+                  className={"reveal"}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat( auto-fit, minmax(min(140px, 100%), 1fr) )",
+                    gap: "1px",
+                    background: "rgba(255, 255, 255, 0.08)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    borderRadius: "20px",
+                    overflow: "hidden",
+                    marginTop: "6px",
+                  }}
+                >
                   <div
                     style={{
-                      padding: "30px",
-                      borderRadius: "24px",
-                      background: "#0b0b10",
-                      border: "1px solid rgba(46, 230, 246, 0.3)",
+                      background: "#060608",
+                      padding: "24px 22px",
                       display: "flex",
                       flexDirection: "column",
-                      gap: "14px",
-                      minHeight: "260px",
+                      gap: "6px",
                     }}
                   >
                     <span
                       style={{
-                        fontFamily: "var(--mono)",
-                        fontSize: "13px",
+                        fontFamily: "var(--disp)",
+                        fontWeight: "600",
+                        fontSize: "40px",
+                        letterSpacing: "-0.04em",
+                        lineHeight: "1",
+                      }}
+                    >
+                      {copy.About.item2023}
+                    </span>
+                    <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
+                      {copy.About.StartedFreelancing}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      background: "#060608",
+                      padding: "24px 22px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "var(--disp)",
+                        fontWeight: "600",
+                        fontSize: "40px",
+                        letterSpacing: "-0.04em",
+                        lineHeight: "1",
+                      }}
+                    >
+                      {copy.About.projectCount}
+                    </span>
+                    <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
+                      {copy.About.PortfolioProjects}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      background: "#060608",
+                      padding: "24px 22px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "var(--disp)",
+                        fontWeight: "600",
+                        fontSize: "40px",
+                        letterSpacing: "-0.04em",
+                        lineHeight: "1",
+                      }}
+                    >
+                      {copy.About.item28}
+                    </span>
+                    <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
+                      {copy.About.PublicRepositories}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      background: "#060608",
+                      padding: "24px 22px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "var(--disp)",
+                        fontWeight: "600",
+                        fontSize: "40px",
+                        letterSpacing: "-0.04em",
+                        lineHeight: "1",
                         color: "#2ee6f6",
                       }}
                     >
-                      {copy.About.STARTPresent}
+                      {copy.About.item200}
                     </span>
-                    <span
-                      style={{
-                        fontFamily: "var(--disp)",
-                        fontSize: "30px",
-                        fontWeight: "600",
-                        letterSpacing: "-0.03em",
-                        lineHeight: "1.1",
-                      }}
-                    >
-                      {copy.About.FullStackGenAIDeveloper}
-                    </span>
-                    <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
-                      {copy.About.FluidAI}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "15px",
-                        lineHeight: "1.6",
-                        color: "#b4b4c2",
-                      }}
-                    >
-                      {copy.About.ChatInterfacesJavaScriptSDKsAndMCP}
+                    <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
+                      {copy.About.DSAProblemsSolved}
                     </span>
                   </div>
-                </li>
-                <li
+                </div>
+              </div>
+            </div>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "34px" }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  gap: "24px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <div
                   style={{
-                    flex: "0 0 min(500px, 86%)",
-                    scrollSnapAlign: "start",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "22px",
+                    gap: "16px",
                   }}
                 >
                   <span
-                    aria-hidden={"true"}
                     style={{
-                      width: "15px",
-                      height: "15px",
-                      borderRadius: "50%",
-                      background: "#0b0b10",
-                      border: "2px solid rgba(255, 255, 255, 0.4)",
-                    }}
-                  />
-                  <div
-                    style={{
-                      padding: "30px",
-                      borderRadius: "24px",
-                      background: "#0b0b10",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "14px",
-                      minHeight: "260px",
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#8e8e9c",
                     }}
                   >
-                    <span
-                      style={{
-                        fontFamily: "var(--mono)",
-                        fontSize: "13px",
-                        color: "#8e8e9c",
-                      }}
-                    >
-                      {copy.About.item2023END}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: "var(--disp)",
-                        fontSize: "30px",
-                        fontWeight: "600",
-                        letterSpacing: "-0.03em",
-                        lineHeight: "1.1",
-                      }}
-                    >
-                      {copy.About.FreelanceWebDeveloper}
-                    </span>
-                    <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
-                      {copy.About.Independent}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "15px",
-                        lineHeight: "1.6",
-                        color: "#b4b4c2",
-                      }}
-                    >
-                      {copy.About.ResponsiveWebsitesForClientsWorkin}
-                    </span>
-                  </div>
-                </li>
-                <li
+                    {copy.About.CareerPathDragToExplore}
+                  </span>
+                  <h3
+                    className={"reveal-mask"}
+                    style={{
+                      margin: "0",
+                      fontFamily: "var(--disp)",
+                      fontWeight: "600",
+                      fontSize: "clamp(36px, 4vw, 56px)",
+                      lineHeight: "0.98",
+                      letterSpacing: "-0.04em",
+                    }}
+                  >
+                    {copy.About.ExperienceEducation}
+                  </h3>
+                </div>
+                <div style={{ display: "flex", gap: "10px" }}>
+                  <button
+                    type={"button"}
+                    onClick={v.tlPrev}
+                    aria-label={copy.About.PreviousEntry}
+                    className={""}
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "50%",
+                      border: "1px solid rgba(255, 255, 255, 0.18)",
+                      background: "transparent",
+                      color: "#ececf1",
+                      fontSize: "18px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {copy.About.symbol}
+                  </button>
+                  <button
+                    type={"button"}
+                    onClick={v.tlNext}
+                    aria-label={copy.About.NextEntry}
+                    className={""}
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "50%",
+                      border: "1px solid rgba(255, 255, 255, 0.18)",
+                      background: "transparent",
+                      color: "#ececf1",
+                      fontSize: "18px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {copy.About.symbol2}
+                  </button>
+                </div>
+              </div>
+              <div style={{ position: "relative" }}>
+                <div
+                  aria-hidden={"true"}
                   style={{
-                    flex: "0 0 min(500px, 86%)",
-                    scrollSnapAlign: "start",
+                    position: "absolute",
+                    left: "0",
+                    right: "0",
+                    top: "7px",
+                    height: "1px",
+                    background: "rgba(255, 255, 255, 0.1)",
+                  }}
+                />
+                <div
+                  data-tl-line={""}
+                  aria-hidden={"true"}
+                  style={{
+                    position: "absolute",
+                    left: "0",
+                    right: "0",
+                    top: "7px",
+                    height: "1px",
+                    background:
+                      "linear-gradient( 90deg, #2ee6f6, rgba(46, 230, 246, 0.15) )",
+                    transformOrigin: "0 50%",
+                  }}
+                />
+                <ol
+                  data-tl-track={""}
+                  style={{
+                    position: "relative",
+                    margin: "0",
+                    padding: "0 0 8px",
+                    listStyle: "none",
                     display: "flex",
-                    flexDirection: "column",
-                    gap: "22px",
+                    gap: "20px",
+                    overflowX: "auto",
+                    scrollSnapType: "x mandatory",
+                    scrollbarWidth: "none",
+                    cursor: "grab",
+                    userSelect: "none",
                   }}
                 >
-                  <span
-                    aria-hidden={"true"}
+                  <li
                     style={{
-                      width: "15px",
-                      height: "15px",
-                      borderRadius: "50%",
-                      background: "#0b0b10",
-                      border: "2px solid rgba(255, 255, 255, 0.4)",
-                    }}
-                  />
-                  <div
-                    style={{
-                      padding: "30px",
-                      borderRadius: "24px",
-                      background: "#0b0b10",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      flex: "0 0 min(500px, 86%)",
+                      scrollSnapAlign: "start",
                       display: "flex",
                       flexDirection: "column",
-                      gap: "14px",
-                      minHeight: "260px",
+                      gap: "22px",
                     }}
                   >
                     <span
+                      aria-hidden={"true"}
                       style={{
-                        fontFamily: "var(--mono)",
-                        fontSize: "13px",
-                        color: "#8e8e9c",
+                        width: "15px",
+                        height: "15px",
+                        borderRadius: "50%",
+                        background: "#2ee6f6",
+                        boxShadow: "0 0 0 6px rgba(46, 230, 246, 0.15)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        padding: "30px",
+                        borderRadius: "24px",
+                        background: "#0b0b10",
+                        border: "1px solid rgba(46, 230, 246, 0.3)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "14px",
+                        minHeight: "260px",
                       }}
                     >
-                      {copy.About.YEARYEAR}
-                    </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--mono)",
+                          fontSize: "13px",
+                          color: "#2ee6f6",
+                        }}
+                      >
+                        {copy.About.fluidDates}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--disp)",
+                          fontSize: "30px",
+                          fontWeight: "600",
+                          letterSpacing: "-0.03em",
+                          lineHeight: "1.1",
+                        }}
+                      >
+                        {copy.About.FullStackGenAIDeveloper}
+                      </span>
+                      <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
+                        {copy.About.FluidAI}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "15px",
+                          lineHeight: "1.6",
+                          color: "#b4b4c2",
+                        }}
+                      >
+                        {copy.About.ChatInterfacesJavaScriptSDKsAndMCP}
+                      </span>
+                    </div>
+                  </li>
+                  <li
+                    style={{
+                      flex: "0 0 min(500px, 86%)",
+                      scrollSnapAlign: "start",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "22px",
+                    }}
+                  >
                     <span
+                      aria-hidden={"true"}
                       style={{
-                        fontFamily: "var(--disp)",
-                        fontSize: "30px",
-                        fontWeight: "600",
-                        letterSpacing: "-0.03em",
-                        lineHeight: "1.1",
+                        width: "15px",
+                        height: "15px",
+                        borderRadius: "50%",
+                        background: "#0b0b10",
+                        border: "2px solid rgba(255, 255, 255, 0.4)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        padding: "30px",
+                        borderRadius: "24px",
+                        background: "#0b0b10",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "14px",
+                        minHeight: "260px",
                       }}
                     >
-                      {copy.About.YOURDEGREE}
-                    </span>
-                    <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
-                      {copy.About.YOURCOLLEGE}
-                    </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--mono)",
+                          fontSize: "13px",
+                          color: "#8e8e9c",
+                        }}
+                      >
+                        {copy.About.freelanceDates}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--disp)",
+                          fontSize: "30px",
+                          fontWeight: "600",
+                          letterSpacing: "-0.03em",
+                          lineHeight: "1.1",
+                        }}
+                      >
+                        {copy.About.FreelanceWebDeveloper}
+                      </span>
+                      <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
+                        {copy.About.Independent}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "15px",
+                          lineHeight: "1.6",
+                          color: "#b4b4c2",
+                        }}
+                      >
+                        {copy.About.ResponsiveWebsitesForClientsWorkin}
+                      </span>
+                    </div>
+                  </li>
+                  <li
+                    style={{
+                      flex: "0 0 min(500px, 86%)",
+                      scrollSnapAlign: "start",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "22px",
+                    }}
+                  >
                     <span
+                      aria-hidden={"true"}
                       style={{
-                        fontSize: "15px",
-                        lineHeight: "1.6",
-                        color: "#b4b4c2",
+                        width: "15px",
+                        height: "15px",
+                        borderRadius: "50%",
+                        background: "#0b0b10",
+                        border: "2px solid rgba(255, 255, 255, 0.4)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        padding: "30px",
+                        borderRadius: "24px",
+                        background: "#0b0b10",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "14px",
+                        minHeight: "260px",
                       }}
                     >
-                      {copy.About.EducationWith200DataStructuresAlgo}
-                    </span>
-                  </div>
-                </li>
-              </ol>
+                      <span
+                        style={{
+                          fontFamily: "var(--mono)",
+                          fontSize: "13px",
+                          color: "#8e8e9c",
+                        }}
+                      >
+                        {copy.About.degreeDates}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--disp)",
+                          fontSize: "30px",
+                          fontWeight: "600",
+                          letterSpacing: "-0.03em",
+                          lineHeight: "1.1",
+                        }}
+                      >
+                        {copy.About.degree}
+                      </span>
+                      <span style={{ fontSize: "15px", color: "#8e8e9c" }}>
+                        {copy.About.university}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: "15px",
+                          lineHeight: "1.6",
+                          color: "#b4b4c2",
+                        }}
+                      >
+                        {copy.About.EducationWith200DataStructuresAlgo}
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </>
-  );
-});
-export const Skills = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "mapClass"|"mapWheel"|"ecoRef"|"ecoKind"|"ecoName"|"ecoDesc"|"toggleMap"|"mapLabel">} v */ function Skills(v) {
-  return (
-    <>
-      <section
-        id={"skills"}
-        style={{
-          background: "#ecebe6",
-          color: "#0a0a0d",
-          padding: "clamp(96px, 11vw, 160px) var(--pad)",
-          borderRadius: "clamp(28px, 4vw, 48px)",
-          scrollMarginTop: "60px",
-        }}
-      >
-        <div
+        </section>
+      </>
+    );
+  },
+);
+export const Skills = memo(
+  /** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "mapClass"|"mapWheel"|"ecoRef"|"ecoKind"|"ecoName"|"ecoDesc"|"toggleMap"|"mapLabel">} v */ function Skills(
+    v,
+  ) {
+    return (
+      <>
+        <section
+          id={"skills"}
           style={{
-            maxWidth: "1312px",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "56px",
+            background: "#ecebe6",
+            color: "#0a0a0d",
+            padding: "clamp(96px, 11vw, 160px) var(--pad)",
+            borderRadius: "clamp(28px, 4vw, 48px)",
+            scrollMarginTop: "60px",
           }}
         >
           <div
             style={{
+              maxWidth: "1312px",
+              margin: "0 auto",
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: "32px",
-              flexWrap: "wrap",
+              flexDirection: "column",
+              gap: "56px",
             }}
           >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-end",
+                gap: "32px",
+                flexWrap: "wrap",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#55555f",
+                  }}
+                >
+                  {copy.Skills.item02Skills}
+                </span>
+                <h2
+                  className={"reveal-mask"}
+                  style={{
+                    margin: "0",
+                    fontFamily: "var(--disp)",
+                    fontWeight: "700",
+                    fontSize: "clamp(56px, 9vw, 132px)",
+                    lineHeight: "0.88",
+                    letterSpacing: "-0.05em",
+                  }}
+                >
+                  {copy.Skills.Skills}
+                  <span style={{ color: "#0c8e99" }}>{copy.Skills.symbol}</span>
+                </h2>
+              </div>
+              <p
+                style={{
+                  margin: "0",
+                  maxWidth: "380px",
+                  fontSize: "17px",
+                  lineHeight: "1.6",
+                  color: "#55555f",
+                }}
+              >
+                {copy.Skills.TechnicalDepthAcrossTheStackAndThe}
+              </p>
+            </div>
             <div
               style={{ display: "flex", flexDirection: "column", gap: "20px" }}
             >
               <span
                 style={{
                   fontFamily: "var(--mono)",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "#55555f",
+                  color: "#086f78",
                 }}
               >
-                {copy.Skills.item02Skills}
+                {copy.Skills.NeuralMapHowMyWorkConnects}
               </span>
-              <h2
-                className={"reveal-mask"}
-                style={{
-                  margin: "0",
-                  fontFamily: "var(--disp)",
-                  fontWeight: "700",
-                  fontSize: "clamp(56px, 9vw, 132px)",
-                  lineHeight: "0.88",
-                  letterSpacing: "-0.05em",
-                }}
-              >
-                {copy.Skills.Skills}
-                <span style={{ color: "#0c8e99" }}>{copy.Skills.symbol}</span>
-              </h2>
-            </div>
-            <p
-              style={{
-                margin: "0",
-                maxWidth: "380px",
-                fontSize: "17px",
-                lineHeight: "1.6",
-                color: "#55555f",
-              }}
-            >
-              {copy.Skills.TechnicalDepthAcrossTheStackAndThe}
-            </p>
-          </div>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "20px" }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--mono)",
-                fontSize: "13px",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#086f78",
-              }}
-            >
-              {copy.Skills.NeuralMapHowMyWorkConnects}
-            </span>
-            <div
-              className={v.mapClass}
-              onWheel={v.mapWheel}
-              style={{
-                position: "relative",
-                borderRadius: "28px",
-                overflow: "hidden",
-                background: "#0a0a0d",
-                height: "640px",
-              }}
-            >
-              <canvas
-                data-scene={"eco"}
-                ref={v.ecoRef}
-                data-cursor-label={"Explore"}
-                role={"img"}
-                aria-label={copy.Skills.Interactive3DMapConnectingShivamSP}
-                style={{
-                  position: "absolute",
-                  inset: "0",
-                  width: "100%",
-                  height: "100%",
-                  display: "block",
-                }}
-              />
-              <dl className="map-fallback">
-                {mapNodes.map((node) => (
-                  <Fragment key={node.id}>
-                    <dt>{node.label}</dt>
-                    <dd>
-                      {node.desc}{" "}
-                      {mapNodes
-                        .filter((other) =>
-                          EDGES.some(
-                            (edge) =>
-                              edge.includes(node.id) &&
-                              edge.includes(other.id) &&
-                              other !== node,
-                          ),
-                        )
-                        .map((other) => other.label)
-                        .join(", ")}
-                    </dd>
-                  </Fragment>
-                ))}
-              </dl>
               <div
-                className={"eco-info"}
+                className={v.mapClass}
+                onWheel={v.mapWheel}
                 style={{
-                  position: "absolute",
-                  top: "24px",
-                  left: "24px",
-                  width: "min(340px, calc(100% - 48px))",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px",
-                  padding: "18px 20px",
-                  borderRadius: "18px",
-                  background: "rgba(10, 10, 13, 0.72)",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  pointerEvents: "none",
-                  color: "#ececf1",
+                  position: "relative",
+                  borderRadius: "28px",
+                  overflow: "hidden",
+                  background: "#0a0a0d",
+                  height: "640px",
                 }}
               >
-                <span
+                <canvas
+                  data-scene={"eco"}
+                  ref={v.ecoRef}
+                  role={"img"}
+                  aria-label={copy.Skills.Interactive3DMapConnectingShivamSP}
                   style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
+                    position: "absolute",
+                    inset: "0",
+                    width: "100%",
+                    height: "100%",
+                    display: "block",
+                  }}
+                />
+                <dl className="map-fallback">
+                  {mapNodes.map((node) => (
+                    <Fragment key={node.id}>
+                      <dt>{node.label}</dt>
+                      <dd>
+                        {node.desc}{" "}
+                        {mapNodes
+                          .filter((other) =>
+                            EDGES.some(
+                              (edge) =>
+                                edge.includes(node.id) &&
+                                edge.includes(other.id) &&
+                                other !== node,
+                            ),
+                          )
+                          .map((other) => other.label)
+                          .join(", ")}
+                      </dd>
+                    </Fragment>
+                  ))}
+                </dl>
+                <div
+                  className={"eco-info"}
+                  style={{
+                    position: "absolute",
+                    top: "24px",
+                    left: "24px",
+                    width: "min(340px, calc(100% - 48px))",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                    padding: "18px 20px",
+                    borderRadius: "18px",
+                    background: "rgba(10, 10, 13, 0.72)",
+                    backdropFilter: "blur(10px)",
+                    WebkitBackdropFilter: "blur(10px)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    pointerEvents: "none",
+                    color: "#ececf1",
                   }}
                 >
-                  {v.ecoKind}
-                </span>
-                <span
-                  className={"eco-name"}
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#2ee6f6",
+                    }}
+                  >
+                    {v.ecoKind}
+                  </span>
+                  <span
+                    className={"eco-name"}
+                    style={{
+                      fontFamily: "var(--disp)",
+                      fontSize: "28px",
+                      fontWeight: "600",
+                      letterSpacing: "-0.03em",
+                      lineHeight: "1.05",
+                    }}
+                  >
+                    {v.ecoName}
+                  </span>
+                  <span
+                    className={"eco-desc"}
+                    style={{
+                      fontSize: "14px",
+                      lineHeight: "1.55",
+                      color: "#b4b4c2",
+                    }}
+                  >
+                    {v.ecoDesc}
+                  </span>
+                </div>
+                <button
+                  type={"button"}
+                  className={"dock-btn  eco-full-btn"}
+                  onClick={v.toggleMap}
                   style={{
-                    fontFamily: "var(--disp)",
-                    fontSize: "28px",
-                    fontWeight: "600",
-                    letterSpacing: "-0.03em",
-                    lineHeight: "1.05",
+                    position: "absolute",
+                    top: "24px",
+                    right: "24px",
+                    background: "rgba(255, 255, 255, 0.06)",
+                    border: "1px solid rgba(255, 255, 255, 0.12)",
                   }}
                 >
-                  {v.ecoName}
-                </span>
-                <span
-                  className={"eco-desc"}
+                  {v.mapLabel}
+                </button>
+                <div
+                  className={"eco-legend"}
                   style={{
-                    fontSize: "14px",
-                    lineHeight: "1.55",
+                    position: "absolute",
+                    left: "24px",
+                    bottom: "22px",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "8px 20px",
+                    pointerEvents: "none",
+                    fontSize: "13px",
                     color: "#b4b4c2",
                   }}
                 >
-                  {v.ecoDesc}
-                </span>
-              </div>
-              <button
-                type={"button"}
-                className={"dock-btn  eco-full-btn"}
-                onClick={v.toggleMap}
-                style={{
-                  position: "absolute",
-                  top: "24px",
-                  right: "24px",
-                  background: "rgba(255, 255, 255, 0.06)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                }}
-              >
-                {v.mapLabel}
-              </button>
-              <div
-                className={"eco-legend"}
-                style={{
-                  position: "absolute",
-                  left: "24px",
-                  bottom: "22px",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "8px 20px",
-                  pointerEvents: "none",
-                  fontSize: "13px",
-                  color: "#b4b4c2",
-                }}
-              >
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
                   <span
-                    aria-hidden={"true"}
                     style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "50%",
-                      background: "#2ee6f6",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
                     }}
-                  />
-                  {copy.Skills.FeaturedProject}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "10px",
+                        height: "10px",
+                        borderRadius: "50%",
+                        background: "#2ee6f6",
+                      }}
+                    />
+                    {copy.Skills.FeaturedProject}
+                  </span>
                   <span
-                    aria-hidden={"true"}
                     style={{
-                      width: "8px",
-                      height: "8px",
-                      borderRadius: "50%",
-                      background: "#9fe9ef",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
                     }}
-                  />
-                  {copy.Skills.Project}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "8px",
+                        height: "8px",
+                        borderRadius: "50%",
+                        background: "#9fe9ef",
+                      }}
+                    />
+                    {copy.Skills.Project}
+                  </span>
                   <span
-                    aria-hidden={"true"}
                     style={{
-                      width: "9px",
-                      height: "9px",
-                      borderRadius: "50%",
-                      background: "#f3e6d2",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
                     }}
-                  />
-                  {copy.Skills.Role}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "9px",
+                        height: "9px",
+                        borderRadius: "50%",
+                        background: "#f3e6d2",
+                      }}
+                    />
+                    {copy.Skills.Role}
+                  </span>
                   <span
-                    aria-hidden={"true"}
                     style={{
-                      width: "6px",
-                      height: "6px",
-                      borderRadius: "50%",
-                      background: "#c9ccd6",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
                     }}
-                  />
-                  {copy.Skills.Technology}
-                </span>
-              </div>
-            </div>
-          </div>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "20px" }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--mono)",
-                fontSize: "13px",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#086f78",
-              }}
-            >
-              {copy.Skills.TechnicalSkills}
-            </span>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat( auto-fit, minmax(min(260px, 100%), 1fr) )",
-                gap: "14px",
-              }}
-            >
-              <div
-                className={"reveal"}
-                style={{
-                  padding: "28px",
-                  borderRadius: "24px",
-                  background: "#f7f6f2",
-                  border: "1px solid rgba(10, 10, 13, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "22px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#55555f",
-                  }}
-                >
-                  {copy.Skills.FrontEnd}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                    fontFamily: "var(--disp)",
-                    fontSize: "26px",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    lineHeight: "1.15",
-                  }}
-                >
-                  <span>{copy.Skills.React}</span>
-                  <span>{copy.Skills.NextJs}</span>
-                  <span>{copy.Skills.ThreeJs}</span>
-                  <span>{copy.Skills.TailwindCSS}</span>
-                  <span>{copy.Skills.Redux}</span>
-                </div>
-              </div>
-              <div
-                className={"reveal"}
-                style={{
-                  padding: "28px",
-                  borderRadius: "24px",
-                  background: "#f7f6f2",
-                  border: "1px solid rgba(10, 10, 13, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "22px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#55555f",
-                  }}
-                >
-                  {copy.Skills.BackEndData}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                    fontFamily: "var(--disp)",
-                    fontSize: "26px",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    lineHeight: "1.15",
-                  }}
-                >
-                  <span>{copy.Skills.NodeJs}</span>
-                  <span>{copy.Skills.Supabase}</span>
-                  <span>{copy.Skills.PostgreSQL}</span>
-                  <span>{copy.Skills.MongoDB}</span>
-                </div>
-              </div>
-              <div
-                className={"reveal"}
-                style={{
-                  padding: "28px",
-                  borderRadius: "24px",
-                  background: "#f7f6f2",
-                  border: "1px solid rgba(10, 10, 13, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "22px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#55555f",
-                  }}
-                >
-                  {copy.Skills.GenAIRealTime}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                    fontFamily: "var(--disp)",
-                    fontSize: "26px",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    lineHeight: "1.15",
-                  }}
-                >
-                  <span>{copy.Skills.ModelContextProtocol}</span>
-                  <span>{copy.Skills.ServerSentEvents}</span>
-                  <span>{copy.Skills.MediaPipe}</span>
-                  <span>{copy.Skills.Mermaid}</span>
-                </div>
-              </div>
-              <div
-                className={"reveal"}
-                style={{
-                  padding: "28px",
-                  borderRadius: "24px",
-                  background: "#f7f6f2",
-                  border: "1px solid rgba(10, 10, 13, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "22px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#55555f",
-                  }}
-                >
-                  {copy.Skills.Languages}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                    fontFamily: "var(--disp)",
-                    fontSize: "26px",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    lineHeight: "1.15",
-                  }}
-                >
-                  <span>{copy.Skills.JavaScript}</span>
-                  <span>{copy.Skills.TypeScript}</span>
-                  <span>{copy.Skills.Java}</span>
-                  <span>{copy.Skills.HTMLCSS}</span>
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "6px",
+                        height: "6px",
+                        borderRadius: "50%",
+                        background: "#c9ccd6",
+                      }}
+                    />
+                    {copy.Skills.Technology}
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "20px" }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--mono)",
-                fontSize: "13px",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#086f78",
-              }}
-            >
-              {copy.Skills.SoftSkills}
-            </span>
-            <ul
-              className={"reveal"}
-              style={{
-                margin: "0",
-                padding: "0",
-                listStyle: "none",
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "12px",
-              }}
-            >
-              <li
-                className={"soft"}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "18px 28px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(10, 10, 13, 0.18)",
-                  fontFamily: "var(--disp)",
-                  fontSize: "clamp(22px, 2.4vw, 34px)",
-                  fontWeight: "500",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0",
-                    color: "#086f78",
-                  }}
-                >
-                  {copy.Skills.item01}
-                </span>
-                {copy.Skills.Teamwork}
-              </li>
-              <li
-                className={"soft"}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "18px 28px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(10, 10, 13, 0.18)",
-                  fontFamily: "var(--disp)",
-                  fontSize: "clamp(22px, 2.4vw, 34px)",
-                  fontWeight: "500",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0",
-                    color: "#086f78",
-                  }}
-                >
-                  {copy.Skills.item02}
-                </span>
-                {copy.Skills.Communication}
-              </li>
-              <li
-                className={"soft"}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "18px 28px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(10, 10, 13, 0.18)",
-                  fontFamily: "var(--disp)",
-                  fontSize: "clamp(22px, 2.4vw, 34px)",
-                  fontWeight: "500",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0",
-                    color: "#086f78",
-                  }}
-                >
-                  {copy.Skills.item03}
-                </span>
-                {copy.Skills.Creativity}
-              </li>
-              <li
-                className={"soft"}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "18px 28px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(10, 10, 13, 0.18)",
-                  fontFamily: "var(--disp)",
-                  fontSize: "clamp(22px, 2.4vw, 34px)",
-                  fontWeight: "500",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0",
-                    color: "#086f78",
-                  }}
-                >
-                  {copy.Skills.item04}
-                </span>
-                {copy.Skills.ProblemSolving}
-              </li>
-              <li
-                className={"soft"}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  padding: "18px 28px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(10, 10, 13, 0.18)",
-                  fontFamily: "var(--disp)",
-                  fontSize: "clamp(22px, 2.4vw, 34px)",
-                  fontWeight: "500",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0",
-                    color: "#086f78",
-                  }}
-                >
-                  {copy.Skills.item05}
-                </span>
-                {copy.Skills.ProjectManagement}
-              </li>
-            </ul>
-          </div>
-          <div
-            className={"reveal"}
-            style={{
-              padding: "clamp(24px, 3vw, 36px)",
-              borderRadius: "28px",
-              background: "#0a0a0d",
-              color: "#ececf1",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "36px",
-              alignItems: "center",
-            }}
-          >
             <div
-              style={{
-                flex: "1 1 240px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
+              style={{ display: "flex", flexDirection: "column", gap: "20px" }}
             >
               <span
                 style={{
                   fontFamily: "var(--mono)",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "#8e8e9c",
+                  color: "#086f78",
                 }}
               >
-                {copy.Skills.OnGitHub}
+                {copy.Skills.TechnicalSkills}
               </span>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns:
+                    "repeat( auto-fit, minmax(min(260px, 100%), 1fr) )",
+                  gap: "14px",
+                }}
+              >
+                <div
+                  className={"reveal"}
+                  style={{
+                    padding: "28px",
+                    borderRadius: "24px",
+                    background: "#f7f6f2",
+                    border: "1px solid rgba(10, 10, 13, 0.08)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "22px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#55555f",
+                    }}
+                  >
+                    {copy.Skills.FrontEnd}
+                  </span>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      fontFamily: "var(--disp)",
+                      fontSize: "26px",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      lineHeight: "1.15",
+                    }}
+                  >
+                    <span>{copy.Skills.React}</span>
+                    <span>{copy.Skills.NextJs}</span>
+                    <span>{copy.Skills.ThreeJs}</span>
+                    <span>{copy.Skills.TailwindCSS}</span>
+                    <span>{copy.Skills.Redux}</span>
+                  </div>
+                </div>
+                <div
+                  className={"reveal"}
+                  style={{
+                    padding: "28px",
+                    borderRadius: "24px",
+                    background: "#f7f6f2",
+                    border: "1px solid rgba(10, 10, 13, 0.08)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "22px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#55555f",
+                    }}
+                  >
+                    {copy.Skills.BackEndData}
+                  </span>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      fontFamily: "var(--disp)",
+                      fontSize: "26px",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      lineHeight: "1.15",
+                    }}
+                  >
+                    <span>{copy.Skills.NodeJs}</span>
+                    <span>{copy.Skills.Supabase}</span>
+                    <span>{copy.Skills.PostgreSQL}</span>
+                    <span>{copy.Skills.MongoDB}</span>
+                    <span>{copy.Skills.Express}</span>
+                  </div>
+                </div>
+                <div
+                  className={"reveal"}
+                  style={{
+                    padding: "28px",
+                    borderRadius: "24px",
+                    background: "#f7f6f2",
+                    border: "1px solid rgba(10, 10, 13, 0.08)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "22px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#55555f",
+                    }}
+                  >
+                    {copy.Skills.GenAIRealTime}
+                  </span>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      fontFamily: "var(--disp)",
+                      fontSize: "26px",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      lineHeight: "1.15",
+                    }}
+                  >
+                    <span>{copy.Skills.ModelContextProtocol}</span>
+                    <span>{copy.Skills.ServerSentEvents}</span>
+                    <span>{copy.Skills.MediaPipe}</span>
+                    <span>{copy.Skills.Mermaid}</span>
+                  </div>
+                </div>
+                <div
+                  className={"reveal"}
+                  style={{
+                    padding: "28px",
+                    borderRadius: "24px",
+                    background: "#f7f6f2",
+                    border: "1px solid rgba(10, 10, 13, 0.08)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "22px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#55555f",
+                    }}
+                  >
+                    {copy.Skills.Languages}
+                  </span>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                      fontFamily: "var(--disp)",
+                      fontSize: "26px",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      lineHeight: "1.15",
+                    }}
+                  >
+                    <span>{copy.Skills.JavaScript}</span>
+                    <span>{copy.Skills.TypeScript}</span>
+                    <span>{copy.Skills.Java}</span>
+                    <span>{copy.Skills.Python}</span>
+                    <span>{copy.Skills.SQL}</span>
+                    <span>{copy.Skills.HTMLCSS}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+            >
               <span
                 style={{
-                  fontFamily: "var(--disp)",
-                  fontWeight: "600",
-                  fontSize: "60px",
-                  letterSpacing: "-0.05em",
-                  lineHeight: "1",
+                  fontFamily: "var(--mono)",
+                  fontSize: "13px",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "#086f78",
                 }}
               >
-                {copy.Skills.item28}
+                {copy.Skills.SoftSkills}
+              </span>
+              <ul
+                className={"reveal"}
+                style={{
+                  margin: "0",
+                  padding: "0",
+                  listStyle: "none",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                }}
+              >
+                <li
+                  className={"soft"}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "14px",
+                    padding: "18px 28px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(10, 10, 13, 0.18)",
+                    fontFamily: "var(--disp)",
+                    fontSize: "clamp(22px, 2.4vw, 34px)",
+                    fontWeight: "500",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0",
+                      color: "#086f78",
+                    }}
+                  >
+                    {copy.Skills.item01}
+                  </span>
+                  {copy.Skills.Teamwork}
+                </li>
+                <li
+                  className={"soft"}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "14px",
+                    padding: "18px 28px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(10, 10, 13, 0.18)",
+                    fontFamily: "var(--disp)",
+                    fontSize: "clamp(22px, 2.4vw, 34px)",
+                    fontWeight: "500",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0",
+                      color: "#086f78",
+                    }}
+                  >
+                    {copy.Skills.item02}
+                  </span>
+                  {copy.Skills.Communication}
+                </li>
+                <li
+                  className={"soft"}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "14px",
+                    padding: "18px 28px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(10, 10, 13, 0.18)",
+                    fontFamily: "var(--disp)",
+                    fontSize: "clamp(22px, 2.4vw, 34px)",
+                    fontWeight: "500",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0",
+                      color: "#086f78",
+                    }}
+                  >
+                    {copy.Skills.item03}
+                  </span>
+                  {copy.Skills.Creativity}
+                </li>
+                <li
+                  className={"soft"}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "14px",
+                    padding: "18px 28px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(10, 10, 13, 0.18)",
+                    fontFamily: "var(--disp)",
+                    fontSize: "clamp(22px, 2.4vw, 34px)",
+                    fontWeight: "500",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0",
+                      color: "#086f78",
+                    }}
+                  >
+                    {copy.Skills.item04}
+                  </span>
+                  {copy.Skills.ProblemSolving}
+                </li>
+                <li
+                  className={"soft"}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "14px",
+                    padding: "18px 28px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(10, 10, 13, 0.18)",
+                    fontFamily: "var(--disp)",
+                    fontSize: "clamp(22px, 2.4vw, 34px)",
+                    fontWeight: "500",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0",
+                      color: "#086f78",
+                    }}
+                  >
+                    {copy.Skills.item05}
+                  </span>
+                  {copy.Skills.ProjectManagement}
+                </li>
+              </ul>
+            </div>
+            <div
+              className={"reveal"}
+              style={{
+                padding: "clamp(24px, 3vw, 36px)",
+                borderRadius: "28px",
+                background: "#0a0a0d",
+                color: "#ececf1",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "36px",
+                alignItems: "center",
+              }}
+            >
+              <div
+                style={{
+                  flex: "1 1 240px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
                 <span
                   style={{
-                    fontSize: "20px",
-                    fontWeight: "500",
-                    letterSpacing: "-0.02em",
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#8e8e9c",
+                  }}
+                >
+                  {copy.Skills.OnGitHub}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--disp)",
+                    fontWeight: "600",
+                    fontSize: "60px",
+                    letterSpacing: "-0.05em",
+                    lineHeight: "1",
+                  }}
+                >
+                  {copy.Skills.item28}
+                  <span
+                    style={{
+                      fontSize: "20px",
+                      fontWeight: "500",
+                      letterSpacing: "-0.02em",
+                      color: "#b4b4c2",
+                    }}
+                  >
+                    {copy.Skills.publicRepositories}
+                  </span>
+                </span>
+              </div>
+              <div
+                style={{
+                  flex: "2 1 400px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
+              >
+                <div
+                  role={"img"}
+                  aria-label={copy.Skills.RepositoriesByMainLanguageJavaScri}
+                  style={{
+                    display: "flex",
+                    height: "14px",
+                    borderRadius: "999px",
+                    overflow: "hidden",
+                    gap: "3px",
+                  }}
+                >
+                  <span style={{ flex: "19", background: "#2ee6f6" }} />
+                  <span style={{ flex: "4", background: "#1a8f99" }} />
+                  <span style={{ flex: "2", background: "#4b5563" }} />
+                  <span style={{ flex: "2", background: "#ececf1" }} />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "10px 28px",
+                    fontSize: "14px",
                     color: "#b4b4c2",
                   }}
                 >
-                  {copy.Skills.publicRepositories}
-                </span>
-              </span>
-            </div>
-            <div
-              style={{
-                flex: "2 1 400px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-              }}
-            >
-              <div
-                role={"img"}
-                aria-label={copy.Skills.RepositoriesByMainLanguageJavaScri}
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "10px",
+                        height: "10px",
+                        borderRadius: "3px",
+                        background: "#2ee6f6",
+                      }}
+                    />
+                    {copy.Skills.JavaScript19}
+                  </span>
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "10px",
+                        height: "10px",
+                        borderRadius: "3px",
+                        background: "#1a8f99",
+                      }}
+                    />
+                    {copy.Skills.HTML4}
+                  </span>
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "10px",
+                        height: "10px",
+                        borderRadius: "3px",
+                        background: "#4b5563",
+                      }}
+                    />
+                    {copy.Skills.CSS2}
+                  </span>
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      aria-hidden={"true"}
+                      style={{
+                        width: "10px",
+                        height: "10px",
+                        borderRadius: "3px",
+                        background: "#ececf1",
+                      }}
+                    />
+                    {copy.Skills.TypeScript2}
+                  </span>
+                </div>
+              </div>
+              <a
+                className={"btn-ghost"}
+                href={links.github}
+                target={"_blank"}
+                rel={"noopener noreferrer"}
                 style={{
-                  display: "flex",
-                  height: "14px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  height: "52px",
+                  padding: "0 24px",
                   borderRadius: "999px",
-                  overflow: "hidden",
-                  gap: "3px",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  color: "#ececf1",
+                  fontWeight: "500",
+                  fontSize: "15px",
                 }}
               >
-                <span style={{ flex: "19", background: "#2ee6f6" }} />
-                <span style={{ flex: "4", background: "#1a8f99" }} />
-                <span style={{ flex: "2", background: "#4b5563" }} />
-                <span style={{ flex: "2", background: "#ececf1" }} />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "10px 28px",
-                  fontSize: "14px",
-                  color: "#b4b4c2",
-                }}
-              >
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <span
-                    aria-hidden={"true"}
-                    style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "3px",
-                      background: "#2ee6f6",
-                    }}
-                  />
-                  {copy.Skills.JavaScript19}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <span
-                    aria-hidden={"true"}
-                    style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "3px",
-                      background: "#1a8f99",
-                    }}
-                  />
-                  {copy.Skills.HTML4}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <span
-                    aria-hidden={"true"}
-                    style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "3px",
-                      background: "#4b5563",
-                    }}
-                  />
-                  {copy.Skills.CSS2}
-                </span>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
-                >
-                  <span
-                    aria-hidden={"true"}
-                    style={{
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "3px",
-                      background: "#ececf1",
-                    }}
-                  />
-                  {copy.Skills.TypeScript2}
-                </span>
-              </div>
+                {copy.Skills.GitHubProfile}
+                <span aria-hidden={"true"}>{copy.Skills.symbol2}</span>
+              </a>
             </div>
-            <a
-              className={"btn-ghost"}
-              href={links.github}
-              target={"_blank"}
-              rel={"noopener noreferrer"}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                height: "52px",
-                padding: "0 24px",
-                borderRadius: "999px",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                color: "#ececf1",
-                fontWeight: "500",
-                fontSize: "15px",
-              }}
-            >
-              {copy.Skills.GitHubProfile}
-              <span aria-hidden={"true"}>{copy.Skills.symbol2}</span>
-            </a>
           </div>
-        </div>
-      </section>
-    </>
-  );
-});
+        </section>
+      </>
+    );
+  },
+);
 export function Projects({ v }) {
   return (
     <>
@@ -2435,7 +2488,6 @@ export function Projects({ v }) {
             <canvas
               data-scene={"show"}
               ref={v.showRef}
-              data-cursor-label={"Drag"}
               role={"img"}
               aria-label={copy.Projects.item3DStoryOfMyProjectsALaptopOpensAnd}
               style={{
@@ -2676,7 +2728,6 @@ export function Projects({ v }) {
                     type={"button"}
                     className={"case-btn"}
                     onClick={v.openPhysio}
-                    data-cursor-label={"Explore"}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -2694,36 +2745,40 @@ export function Projects({ v }) {
                     {copy.Projects.CaseStudy}
                     <span aria-hidden={"true"}>{copy.Projects.symbol2}</span>
                   </button>
-                  <a
-                    className={"live-btn"}
-                    href={links.physioDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      height: "50px",
-                      padding: "0 22px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "15px",
-                    }}
-                  >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link pin-src"}
-                    href={links.physioSource}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    {copy.Projects.SourceCode}
-                  </a>
+                  {links.physioDemo && (
+                    <a
+                      className={"live-btn"}
+                      href={links.physioDemo}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        height: "50px",
+                        padding: "0 22px",
+                        borderRadius: "999px",
+                        background: "#2ee6f6",
+                        color: "#041014",
+                        fontWeight: "600",
+                        fontSize: "15px",
+                      }}
+                    >
+                      {copy.Projects.LiveDemo}
+                      <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
+                    </a>
+                  )}
+                  {links.physioSource && (
+                    <a
+                      className={"u-link pin-src"}
+                      href={links.physioSource}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{ fontSize: "15px", fontWeight: "500" }}
+                    >
+                      {copy.Projects.SourceCode}
+                    </a>
+                  )}
                 </div>
               </div>
               <div
@@ -2847,7 +2902,6 @@ export function Projects({ v }) {
                     type={"button"}
                     className={"case-btn"}
                     onClick={v.openAthlete}
-                    data-cursor-label={"Explore"}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -2865,36 +2919,40 @@ export function Projects({ v }) {
                     {copy.Projects.CaseStudy}
                     <span aria-hidden={"true"}>{copy.Projects.symbol2}</span>
                   </button>
-                  <a
-                    className={"live-btn"}
-                    href={links.athleteDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      height: "50px",
-                      padding: "0 22px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "15px",
-                    }}
-                  >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link pin-src"}
-                    href={links.athleteSource}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    {copy.Projects.SourceCode}
-                  </a>
+                  {links.athleteDemo && (
+                    <a
+                      className={"live-btn"}
+                      href={links.athleteDemo}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        height: "50px",
+                        padding: "0 22px",
+                        borderRadius: "999px",
+                        background: "#2ee6f6",
+                        color: "#041014",
+                        fontWeight: "600",
+                        fontSize: "15px",
+                      }}
+                    >
+                      {copy.Projects.LiveDemo}
+                      <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
+                    </a>
+                  )}
+                  {links.athleteSource && (
+                    <a
+                      className={"u-link pin-src"}
+                      href={links.athleteSource}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{ fontSize: "15px", fontWeight: "500" }}
+                    >
+                      {copy.Projects.SourceCode}
+                    </a>
+                  )}
                 </div>
               </div>
               <div
@@ -3018,7 +3076,6 @@ export function Projects({ v }) {
                     type={"button"}
                     className={"case-btn"}
                     onClick={v.openFluid}
-                    data-cursor-label={"Explore"}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -3054,17 +3111,8 @@ export function Projects({ v }) {
                       fontSize: "15px",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
+                    {copy.Projects.bookDemo}
                     <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link pin-src"}
-                    href={links.fluidCase}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    {copy.Projects.CaseStudy2}
                   </a>
                 </div>
               </div>
@@ -3365,7 +3413,6 @@ export function Projects({ v }) {
                 <article
                   key={project.title}
                   className={"arc-card reveal"}
-                  data-cursor-label={"View"}
                   style={{
                     padding: "30px",
                     borderRadius: "26px",
@@ -3448,7 +3495,9 @@ export function Projects({ v }) {
                         fontSize: "14px",
                       }}
                     >
-                      {copy.Projects.LiveDemo}
+                      {project.preview
+                        ? copy.Projects.preview
+                        : copy.Projects.LiveDemo}
                       <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
                     </a>
                     <a
@@ -3470,399 +3519,411 @@ export function Projects({ v }) {
     </>
   );
 }
-export const Contact = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "copyEmail"|"sendMessage">} v */ function Contact(v) {
-  return (
-    <>
-      <section
-        id={"contact"}
-        style={{
-          scrollMarginTop: "60px",
-          position: "relative",
-          padding: "clamp(96px, 11vw, 160px) var(--pad) 48px",
-          background: "#08080b",
-          borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          aria-hidden={"true"}
+export const Contact = memo(
+  /** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "copyEmail"|"sendMessage">} v */ function Contact(
+    v,
+  ) {
+    return (
+      <>
+        <section
+          id={"contact"}
           style={{
-            position: "absolute",
-            right: "-10%",
-            top: "-20%",
-            width: "70%",
-            height: "90%",
-            background:
-              "radial-gradient( closest-side, rgba(46, 230, 246, 0.1), rgba(8, 8, 11, 0) )",
-            pointerEvents: "none",
-          }}
-        />
-        <div
-          style={{
+            scrollMarginTop: "60px",
             position: "relative",
-            maxWidth: "1312px",
-            margin: "0 auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "clamp(64px, 8vw, 112px)",
+            padding: "clamp(96px, 11vw, 160px) var(--pad) 48px",
+            background: "#08080b",
+            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+            overflow: "hidden",
           }}
         >
           <div
+            aria-hidden={"true"}
             style={{
+              position: "absolute",
+              right: "-10%",
+              top: "-20%",
+              width: "70%",
+              height: "90%",
+              background:
+                "radial-gradient( closest-side, rgba(46, 230, 246, 0.1), rgba(8, 8, 11, 0) )",
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              maxWidth: "1312px",
+              margin: "0 auto",
               display: "flex",
-              flexWrap: "wrap",
-              gap: "clamp(48px, 6vw, 96px)",
-              alignItems: "flex-start",
+              flexDirection: "column",
+              gap: "clamp(64px, 8vw, 112px)",
             }}
           >
             <div
               style={{
-                flex: "1.3 1 460px",
-                minWidth: "0",
                 display: "flex",
-                flexDirection: "column",
-                gap: "40px",
+                flexWrap: "wrap",
+                gap: "clamp(48px, 6vw, 96px)",
+                alignItems: "flex-start",
               }}
             >
-              <span
-                style={{
-                  fontFamily: "var(--mono)",
-                  fontSize: "12px",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#8e8e9c",
-                }}
-              >
-                {copy.Contact.item04Contact}
-              </span>
-              <h2
-                className={"reveal-mask"}
-                style={{
-                  margin: "0",
-                  fontFamily: "var(--disp)",
-                  fontWeight: "700",
-                  fontSize: "clamp(52px, 7.4vw, 112px)",
-                  lineHeight: "0.92",
-                  letterSpacing: "-0.05em",
-                  textWrap: "balance",
-                }}
-              >
-                {copy.Contact.LetSBuildSomethingThat}{" "}
-                <span style={{ color: "#2ee6f6" }}>{copy.Contact.thinks}</span>
-              </h2>
               <div
                 style={{
+                  flex: "1.3 1 460px",
+                  minWidth: "0",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "0",
-                  borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                  gap: "40px",
                 }}
               >
-                <a
-                  className={"u-link"}
-                  href={copy.Contact.mailtoShivamswami8899GmailCom}
+                <span
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 0",
-                    borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                    backgroundSize: "0 0",
-                    fontFamily: "var(--disp)",
-                    fontSize: "clamp(20px, 2.2vw, 30px)",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    color: "#ececf1",
-                    wordBreak: "break-all",
+                    fontFamily: "var(--mono)",
+                    fontSize: "12px",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#8e8e9c",
                   }}
                 >
-                  {copy.Contact.shivamswami8899GmailCom}
-                  <span aria-hidden={"true"} style={{ color: "#2ee6f6" }}>
-                    {copy.Contact.symbol}
-                  </span>
-                </a>
-                <a
-                  className={"u-link"}
-                  href={copy.Contact.tel918890440709}
+                  {copy.Contact.item04Contact}
+                </span>
+                <h2
+                  className={"reveal-mask"}
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 0",
-                    borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                    backgroundSize: "0 0",
+                    margin: "0",
                     fontFamily: "var(--disp)",
-                    fontSize: "clamp(20px, 2.2vw, 30px)",
-                    fontWeight: "500",
-                    letterSpacing: "-0.025em",
-                    color: "#ececf1",
+                    fontWeight: "700",
+                    fontSize: "clamp(52px, 7.4vw, 112px)",
+                    lineHeight: "0.92",
+                    letterSpacing: "-0.05em",
+                    textWrap: "balance",
                   }}
                 >
-                  {copy.Contact.item918890440709}
-                  <span aria-hidden={"true"} style={{ color: "#2ee6f6" }}>
-                    {copy.Contact.symbol}
+                  {copy.Contact.LetSBuildSomethingThat}{" "}
+                  <span style={{ color: "#2ee6f6" }}>
+                    {copy.Contact.thinks}
                   </span>
-                </a>
+                </h2>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0",
+                    borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                  }}
+                >
+                  <a
+                    className={"u-link"}
+                    href={copy.Contact.mailtoShivamswami8899GmailCom}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "16px",
+                      padding: "22px 0",
+                      borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                      backgroundSize: "0 0",
+                      fontFamily: "var(--disp)",
+                      fontSize: "clamp(20px, 2.2vw, 30px)",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      color: "#ececf1",
+                      wordBreak: "break-all",
+                    }}
+                  >
+                    {copy.Contact.shivamswami8899GmailCom}
+                    <span aria-hidden={"true"} style={{ color: "#2ee6f6" }}>
+                      {copy.Contact.symbol}
+                    </span>
+                  </a>
+                  <a
+                    className={"u-link"}
+                    href={copy.Contact.tel918890440709}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "16px",
+                      padding: "22px 0",
+                      borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                      backgroundSize: "0 0",
+                      fontFamily: "var(--disp)",
+                      fontSize: "clamp(20px, 2.2vw, 30px)",
+                      fontWeight: "500",
+                      letterSpacing: "-0.025em",
+                      color: "#ececf1",
+                    }}
+                  >
+                    {copy.Contact.item918890440709}
+                    <span aria-hidden={"true"} style={{ color: "#2ee6f6" }}>
+                      {copy.Contact.symbol}
+                    </span>
+                  </a>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "28px",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    fontSize: "15px",
+                  }}
+                >
+                  <button
+                    type={"button"}
+                    className={"dock-btn"}
+                    onClick={v.copyEmail}
+                    style={{ border: "1px solid rgba(255, 255, 255, 0.18)" }}
+                  >
+                    {copy.Contact.CopyEmail}
+                  </button>
+                  <a
+                    className={"u-link"}
+                    href={links.github}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
+                  >
+                    {copy.Contact.GitHub}
+                  </a>
+                  <a
+                    className={"u-link"}
+                    href={links.linkedin}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
+                  >
+                    {copy.Contact.LinkedIn}
+                  </a>
+                  <a
+                    className={"u-link"}
+                    href={links.instagram}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
+                  >
+                    {copy.Contact.Instagram}
+                  </a>
+                  <a
+                    className={"u-link"}
+                    href={links.twitter}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
+                  >
+                    {copy.Contact.XTwitter}
+                  </a>
+                </div>
               </div>
-              <div
+              <form
                 style={{
+                  flex: "1 1 400px",
+                  minWidth: "0",
+                  padding: "clamp(24px, 3vw, 40px)",
+                  borderRadius: "28px",
+                  background: "rgba(255, 255, 255, 0.025)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
                   display: "flex",
-                  gap: "28px",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  fontSize: "15px",
+                  flexDirection: "column",
+                  gap: "20px",
                 }}
               >
+                <span
+                  style={{
+                    fontFamily: "var(--disp)",
+                    fontSize: "24px",
+                    fontWeight: "500",
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  {copy.Contact.TellMeAboutYourProject}
+                </span>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat( auto-fit, minmax(min(180px, 100%), 1fr) )",
+                    gap: "16px",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                    }}
+                  >
+                    <label
+                      htmlFor={"cf-name"}
+                      style={{ fontSize: "13px", color: "#b4b4c2" }}
+                    >
+                      {copy.Contact.Name}
+                    </label>
+                    <input
+                      className={"field"}
+                      id={"cf-name"}
+                      type={"text"}
+                      autoComplete={"name"}
+                      style={{
+                        height: "52px",
+                        padding: "0 16px",
+                        borderRadius: "14px",
+                        border: "1px solid rgba(255, 255, 255, 0.14)",
+                        background: "#060608",
+                        color: "#ececf1",
+                        font: '400 15px "Inter", system-ui, sans-serif',
+                      }}
+                    />
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "8px",
+                    }}
+                  >
+                    <label
+                      htmlFor={"cf-email"}
+                      style={{ fontSize: "13px", color: "#b4b4c2" }}
+                    >
+                      {copy.Contact.Email}
+                    </label>
+                    <input
+                      className={"field"}
+                      id={"cf-email"}
+                      type={"email"}
+                      autoComplete={"email"}
+                      style={{
+                        height: "52px",
+                        padding: "0 16px",
+                        borderRadius: "14px",
+                        border: "1px solid rgba(255, 255, 255, 0.14)",
+                        background: "#060608",
+                        color: "#ececf1",
+                        font: '400 15px "Inter", system-ui, sans-serif',
+                      }}
+                    />
+                  </div>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                  }}
+                >
+                  <label
+                    htmlFor={"cf-type"}
+                    style={{ fontSize: "13px", color: "#b4b4c2" }}
+                  >
+                    {copy.Contact.WhatDoYouNeed}
+                  </label>
+                  <select
+                    className={"field"}
+                    id={"cf-type"}
+                    style={{
+                      height: "52px",
+                      padding: "0 16px",
+                      borderRadius: "14px",
+                      border: "1px solid rgba(255, 255, 255, 0.14)",
+                      background: "#060608",
+                      color: "#ececf1",
+                      font: '400 15px "Inter", system-ui, sans-serif',
+                    }}
+                  >
+                    <option>{copy.Contact.GenerativeAIChatExperience}</option>
+                    <option>{copy.Contact.FullStackProduct}</option>
+                    <option>{copy.Contact.FrontEnd3DWebsite}</option>
+                    <option>{copy.Contact.SomethingElse}</option>
+                  </select>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                  }}
+                >
+                  <label
+                    htmlFor={"cf-msg"}
+                    style={{ fontSize: "13px", color: "#b4b4c2" }}
+                  >
+                    {copy.Contact.Message}
+                  </label>
+                  <textarea
+                    className={"field"}
+                    id={"cf-msg"}
+                    rows={5}
+                    style={{
+                      padding: "14px 16px",
+                      borderRadius: "14px",
+                      border: "1px solid rgba(255, 255, 255, 0.14)",
+                      background: "#060608",
+                      color: "#ececf1",
+                      font: '400 15px/1.5 "Inter", system-ui, sans-serif',
+                      resize: "vertical",
+                    }}
+                  />
+                </div>
                 <button
+                  className={"btn-primary"}
                   type={"button"}
-                  className={"dock-btn"}
-                  onClick={v.copyEmail}
-                  data-cursor-label={"Copy"}
-                  style={{ border: "1px solid rgba(255, 255, 255, 0.18)" }}
+                  onClick={v.sendMessage}
+                  style={{
+                    height: "56px",
+                    borderRadius: "999px",
+                    border: "0",
+                    background: "#2ee6f6",
+                    color: "#041014",
+                    font: '600 15px "Inter", system-ui, sans-serif',
+                    cursor: "pointer",
+                  }}
                 >
-                  {copy.Contact.CopyEmail}
+                  {copy.Contact.SendMessage}
                 </button>
-                <a
-                  className={"u-link"}
-                  href={links.github}
-                  target={"_blank"}
-                  rel={"noopener noreferrer"}
-                >
-                  {copy.Contact.GitHub}
-                </a>
-                <a
-                  className={"u-link"}
-                  href={links.linkedin}
-                  target={"_blank"}
-                  rel={"noopener noreferrer"}
-                >
-                  {copy.Contact.LinkedIn}
-                </a>
-                <a
-                  className={"u-link"}
-                  href={links.instagram}
-                  target={"_blank"}
-                  rel={"noopener noreferrer"}
-                >
-                  {copy.Contact.Instagram}
-                </a>
-                <a
-                  className={"u-link"}
-                  href={links.twitter}
-                  target={"_blank"}
-                  rel={"noopener noreferrer"}
-                >
-                  {copy.Contact.XTwitter}
-                </a>
-              </div>
+                <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
+                  {copy.Contact.OpensAReadyToSendDraftInYourEmailA}
+                </span>
+              </form>
             </div>
-            <form
+            <footer
               style={{
-                flex: "1 1 400px",
-                minWidth: "0",
-                padding: "clamp(24px, 3vw, 40px)",
-                borderRadius: "28px",
-                background: "rgba(255, 255, 255, 0.025)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
                 display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--disp)",
-                  fontSize: "24px",
-                  fontWeight: "500",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {copy.Contact.TellMeAboutYourProject}
-              </span>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    "repeat( auto-fit, minmax(min(180px, 100%), 1fr) )",
-                  gap: "16px",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                  }}
-                >
-                  <label
-                    htmlFor={"cf-name"}
-                    style={{ fontSize: "13px", color: "#b4b4c2" }}
-                  >
-                    {copy.Contact.Name}
-                  </label>
-                  <input
-                    className={"field"}
-                    id={"cf-name"}
-                    type={"text"}
-                    autoComplete={"name"}
-                    style={{
-                      height: "52px",
-                      padding: "0 16px",
-                      borderRadius: "14px",
-                      border: "1px solid rgba(255, 255, 255, 0.14)",
-                      background: "#060608",
-                      color: "#ececf1",
-                      font: '400 15px "Inter", system-ui, sans-serif',
-                    }}
-                  />
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "8px",
-                  }}
-                >
-                  <label
-                    htmlFor={"cf-email"}
-                    style={{ fontSize: "13px", color: "#b4b4c2" }}
-                  >
-                    {copy.Contact.Email}
-                  </label>
-                  <input
-                    className={"field"}
-                    id={"cf-email"}
-                    type={"email"}
-                    autoComplete={"email"}
-                    style={{
-                      height: "52px",
-                      padding: "0 16px",
-                      borderRadius: "14px",
-                      border: "1px solid rgba(255, 255, 255, 0.14)",
-                      background: "#060608",
-                      color: "#ececf1",
-                      font: '400 15px "Inter", system-ui, sans-serif',
-                    }}
-                  />
-                </div>
-              </div>
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <label
-                  htmlFor={"cf-type"}
-                  style={{ fontSize: "13px", color: "#b4b4c2" }}
-                >
-                  {copy.Contact.WhatDoYouNeed}
-                </label>
-                <select
-                  className={"field"}
-                  id={"cf-type"}
-                  style={{
-                    height: "52px",
-                    padding: "0 16px",
-                    borderRadius: "14px",
-                    border: "1px solid rgba(255, 255, 255, 0.14)",
-                    background: "#060608",
-                    color: "#ececf1",
-                    font: '400 15px "Inter", system-ui, sans-serif',
-                  }}
-                >
-                  <option>{copy.Contact.GenerativeAIChatExperience}</option>
-                  <option>{copy.Contact.FullStackProduct}</option>
-                  <option>{copy.Contact.FrontEnd3DWebsite}</option>
-                  <option>{copy.Contact.SomethingElse}</option>
-                </select>
-              </div>
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <label
-                  htmlFor={"cf-msg"}
-                  style={{ fontSize: "13px", color: "#b4b4c2" }}
-                >
-                  {copy.Contact.Message}
-                </label>
-                <textarea
-                  className={"field"}
-                  id={"cf-msg"}
-                  rows={5}
-                  style={{
-                    padding: "14px 16px",
-                    borderRadius: "14px",
-                    border: "1px solid rgba(255, 255, 255, 0.14)",
-                    background: "#060608",
-                    color: "#ececf1",
-                    font: '400 15px/1.5 "Inter", system-ui, sans-serif',
-                    resize: "vertical",
-                  }}
-                />
-              </div>
-              <button
-                className={"btn-primary"}
-                type={"button"}
-                onClick={v.sendMessage}
-                data-cursor-label={"Send"}
-                style={{
-                  height: "56px",
-                  borderRadius: "999px",
-                  border: "0",
-                  background: "#2ee6f6",
-                  color: "#041014",
-                  font: '600 15px "Inter", system-ui, sans-serif',
-                  cursor: "pointer",
-                }}
-              >
-                {copy.Contact.SendMessage}
-              </button>
-              <span style={{ fontSize: "13px", color: "#8e8e9c" }}>
-                {copy.Contact.OpensAReadyToSendDraftInYourEmailA}
-              </span>
-            </form>
-          </div>
-          <footer
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "20px",
-              flexWrap: "wrap",
-              paddingTop: "28px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-              fontFamily: "var(--mono)",
-              fontSize: "12px",
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              color: "#8e8e9c",
-            }}
-          >
-            <span>{copy.Contact.item2026ShivamSwami}</span>
-            <span>{copy.Contact.DesignedBuiltInIndia}</span>
-            <a
-              className={"btn-ghost"}
-              href={copy.Contact.Top}
-              style={{
-                display: "inline-flex",
+                justifyContent: "space-between",
                 alignItems: "center",
-                gap: "8px",
-                height: "44px",
-                padding: "0 18px",
-                borderRadius: "999px",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
-                color: "#ececf1",
+                gap: "20px",
+                flexWrap: "wrap",
+                paddingTop: "28px",
+                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                fontFamily: "var(--mono)",
+                fontSize: "12px",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                color: "#8e8e9c",
               }}
             >
-              {copy.Contact.BackToTop}
-              <span aria-hidden={"true"}>{copy.Contact.symbol2}</span>
-            </a>
-          </footer>
-        </div>
-      </section>
-    </>
-  );
-});
+              <span>{copy.Contact.item2026ShivamSwami}</span>
+              <span>{copy.Contact.DesignedBuiltInIndia}</span>
+              <a
+                className={"btn-ghost"}
+                href={copy.Contact.Top}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  height: "44px",
+                  padding: "0 18px",
+                  borderRadius: "999px",
+                  border: "1px solid rgba(255, 255, 255, 0.16)",
+                  color: "#ececf1",
+                }}
+              >
+                {copy.Contact.BackToTop}
+                <span aria-hidden={"true"}>{copy.Contact.symbol2}</span>
+              </a>
+            </footer>
+          </div>
+        </section>
+      </>
+    );
+  },
+);
 export function CaseStudy({ v }) {
   return (
     <>
@@ -3919,7 +3980,6 @@ export function CaseStudy({ v }) {
                   type={"button"}
                   className={"dock-btn"}
                   onClick={v.closeCase}
-                  data-cursor-label={"Back"}
                   style={{ border: "1px solid rgba(255, 255, 255, 0.16)" }}
                 >
                   {copy.CaseStudy.BackToPortfolio}
@@ -4023,7 +4083,7 @@ export function CaseStudy({ v }) {
                           {copy.CaseStudy.Role}
                         </dt>
                         <dd style={{ margin: "8px 0 0", fontSize: "17px" }}>
-                          {copy.CaseStudy.YOURROLE}
+                          {copy.CaseStudy.projectRole}
                         </dd>
                       </div>
                       <div style={{ background: "#060608", padding: "22px" }}>
@@ -4036,10 +4096,10 @@ export function CaseStudy({ v }) {
                             letterSpacing: "0.06em",
                           }}
                         >
-                          {copy.CaseStudy.Year}
+                          {copy.CaseStudy.focus}
                         </dt>
                         <dd style={{ margin: "8px 0 0", fontSize: "17px" }}>
-                          {copy.CaseStudy.YEAR}
+                          {copy.CaseStudy.physioFocus}
                         </dd>
                       </div>
                       <div style={{ background: "#060608", padding: "22px" }}>
@@ -4058,73 +4118,80 @@ export function CaseStudy({ v }) {
                           {copy.CaseStudy.NextJsSupabaseThreeJs}
                         </dd>
                       </div>
-                      <div
-                        style={{
-                          background: "#060608",
-                          padding: "22px",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "10px",
-                        }}
-                      >
-                        <dt
+                      {(links.physioDemo || links.physioSource) && (
+                        <div
                           style={{
-                            fontFamily: "var(--mono)",
-                            fontSize: "12px",
-                            color: "#8e8e9c",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                          }}
-                        >
-                          {copy.CaseStudy.Links}
-                        </dt>
-                        <dd
-                          style={{
-                            margin: "0",
+                            background: "#060608",
+                            padding: "22px",
                             display: "flex",
-                            gap: "16px",
-                            flexWrap: "wrap",
+                            flexDirection: "column",
+                            gap: "10px",
                           }}
                         >
-                          <a
-                            className={"u-link"}
-                            href={links.physioDemo}
-                            target={"_blank"}
-                            rel={"noopener noreferrer"}
-                            style={{ color: "#2ee6f6" }}
+                          <dt
+                            style={{
+                              fontFamily: "var(--mono)",
+                              fontSize: "12px",
+                              color: "#8e8e9c",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.06em",
+                            }}
                           >
-                            {copy.CaseStudy.LiveDemo}
-                          </a>
-                          <a
-                            className={"u-link"}
-                            href={links.physioSource}
-                            target={"_blank"}
-                            rel={"noopener noreferrer"}
+                            {copy.CaseStudy.Links}
+                          </dt>
+                          <dd
+                            style={{
+                              margin: "0",
+                              display: "flex",
+                              gap: "16px",
+                              flexWrap: "wrap",
+                            }}
                           >
-                            {copy.CaseStudy.Source}
-                          </a>
-                        </dd>
-                      </div>
+                            {links.physioDemo && (
+                              <a
+                                className={"u-link"}
+                                href={links.physioDemo}
+                                target={"_blank"}
+                                rel={"noopener noreferrer"}
+                                style={{ color: "#2ee6f6" }}
+                              >
+                                {copy.CaseStudy.LiveDemo}
+                              </a>
+                            )}
+                            {links.physioSource && (
+                              <a
+                                className={"u-link"}
+                                href={links.physioSource}
+                                target={"_blank"}
+                                rel={"noopener noreferrer"}
+                              >
+                                {copy.CaseStudy.Source}
+                              </a>
+                            )}
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                   </header>
-                  <div
-                    data-picture-slot={""}
-                    style={{
-                      width: "100%",
-                      aspectRatio: "16 / 9",
-                      borderRadius: "28px",
-                      background: "#0e0f14",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "#8e8e9c",
-                      fontSize: "14px",
-                      position: "relative",
-                    }}
-                  >
-                    {/* TODO: supply physioHero in data.js */}
-                    <Picture slot={pictures.physioHero} />
-                  </div>
+                  {pictures.physioHero.src && (
+                    <div
+                      data-picture-slot={""}
+                      style={{
+                        width: "100%",
+                        aspectRatio: "16 / 9",
+                        borderRadius: "28px",
+                        background: "#0e0f14",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        display: "grid",
+                        placeItems: "center",
+                        color: "#8e8e9c",
+                        fontSize: "14px",
+                        position: "relative",
+                      }}
+                    >
+                      <Picture slot={pictures.physioHero} />
+                    </div>
+                  )}
                   <section
                     style={{
                       display: "flex",
@@ -4517,51 +4584,55 @@ export function CaseStudy({ v }) {
                       {copy.CaseStudy.ASimplifiedViewOfHowTheStackFitsTo}
                     </span>
                   </section>
-                  <section
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        "repeat( auto-fit, minmax(min(420px, 100%), 1fr) )",
-                      gap: "16px",
-                    }}
-                  >
-                    <div
-                      data-picture-slot={""}
+                  {(pictures.anatomy.src || pictures.dashboard.src) && (
+                    <section
                       style={{
-                        width: "100%",
-                        aspectRatio: "4 / 3",
-                        borderRadius: "24px",
-                        background: "#0e0f14",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
                         display: "grid",
-                        placeItems: "center",
-                        color: "#8e8e9c",
-                        fontSize: "14px",
-                        position: "relative",
+                        gridTemplateColumns:
+                          "repeat( auto-fit, minmax(min(420px, 100%), 1fr) )",
+                        gap: "16px",
                       }}
                     >
-                      {/* TODO: supply anatomy in data.js */}
-                      <Picture slot={pictures.anatomy} />
-                    </div>
-                    <div
-                      data-picture-slot={""}
-                      style={{
-                        width: "100%",
-                        aspectRatio: "4 / 3",
-                        borderRadius: "24px",
-                        background: "#0e0f14",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
-                        display: "grid",
-                        placeItems: "center",
-                        color: "#8e8e9c",
-                        fontSize: "14px",
-                        position: "relative",
-                      }}
-                    >
-                      {/* TODO: supply dashboard in data.js */}
-                      <Picture slot={pictures.dashboard} />
-                    </div>
-                  </section>
+                      {pictures.anatomy.src && (
+                        <div
+                          data-picture-slot={""}
+                          style={{
+                            width: "100%",
+                            aspectRatio: "4 / 3",
+                            borderRadius: "24px",
+                            background: "#0e0f14",
+                            border: "1px solid rgba(255, 255, 255, 0.08)",
+                            display: "grid",
+                            placeItems: "center",
+                            color: "#8e8e9c",
+                            fontSize: "14px",
+                            position: "relative",
+                          }}
+                        >
+                          <Picture slot={pictures.anatomy} />
+                        </div>
+                      )}
+                      {pictures.dashboard.src && (
+                        <div
+                          data-picture-slot={""}
+                          style={{
+                            width: "100%",
+                            aspectRatio: "4 / 3",
+                            borderRadius: "24px",
+                            background: "#0e0f14",
+                            border: "1px solid rgba(255, 255, 255, 0.08)",
+                            display: "grid",
+                            placeItems: "center",
+                            color: "#8e8e9c",
+                            fontSize: "14px",
+                            position: "relative",
+                          }}
+                        >
+                          <Picture slot={pictures.dashboard} />
+                        </div>
+                      )}
+                    </section>
+                  )}
                   <section
                     style={{
                       display: "flex",
@@ -4591,13 +4662,12 @@ export function CaseStudy({ v }) {
                         color: "#b4b4c2",
                       }}
                     >
-                      {copy.CaseStudy.ADDYOURNOTESWhatWasHardestToBuildT}
+                      {copy.CaseStudy.physioNotes}
                     </p>
                   </section>
                   <button
                     type={"button"}
                     onClick={v.openAthlete}
-                    data-cursor-label={"Next"}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
@@ -4739,7 +4809,7 @@ export function CaseStudy({ v }) {
                           {copy.CaseStudy.Role}
                         </dt>
                         <dd style={{ margin: "8px 0 0", fontSize: "17px" }}>
-                          {copy.CaseStudy.YOURROLE}
+                          {copy.CaseStudy.projectRole}
                         </dd>
                       </div>
                       <div style={{ background: "#060608", padding: "22px" }}>
@@ -4752,10 +4822,10 @@ export function CaseStudy({ v }) {
                             letterSpacing: "0.06em",
                           }}
                         >
-                          {copy.CaseStudy.Year}
+                          {copy.CaseStudy.focus}
                         </dt>
                         <dd style={{ margin: "8px 0 0", fontSize: "17px" }}>
-                          {copy.CaseStudy.YEAR}
+                          {copy.CaseStudy.athleteFocus}
                         </dd>
                       </div>
                       <div style={{ background: "#060608", padding: "22px" }}>
@@ -4774,73 +4844,80 @@ export function CaseStudy({ v }) {
                           {copy.CaseStudy.NextJsMediaPipePostgreSQL}
                         </dd>
                       </div>
-                      <div
-                        style={{
-                          background: "#060608",
-                          padding: "22px",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "10px",
-                        }}
-                      >
-                        <dt
+                      {(links.athleteDemo || links.athleteSource) && (
+                        <div
                           style={{
-                            fontFamily: "var(--mono)",
-                            fontSize: "12px",
-                            color: "#8e8e9c",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                          }}
-                        >
-                          {copy.CaseStudy.Links}
-                        </dt>
-                        <dd
-                          style={{
-                            margin: "0",
+                            background: "#060608",
+                            padding: "22px",
                             display: "flex",
-                            gap: "16px",
-                            flexWrap: "wrap",
+                            flexDirection: "column",
+                            gap: "10px",
                           }}
                         >
-                          <a
-                            className={"u-link"}
-                            href={links.athleteDemo}
-                            target={"_blank"}
-                            rel={"noopener noreferrer"}
-                            style={{ color: "#2ee6f6" }}
+                          <dt
+                            style={{
+                              fontFamily: "var(--mono)",
+                              fontSize: "12px",
+                              color: "#8e8e9c",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.06em",
+                            }}
                           >
-                            {copy.CaseStudy.LiveDemo}
-                          </a>
-                          <a
-                            className={"u-link"}
-                            href={links.athleteSource}
-                            target={"_blank"}
-                            rel={"noopener noreferrer"}
+                            {copy.CaseStudy.Links}
+                          </dt>
+                          <dd
+                            style={{
+                              margin: "0",
+                              display: "flex",
+                              gap: "16px",
+                              flexWrap: "wrap",
+                            }}
                           >
-                            {copy.CaseStudy.Source}
-                          </a>
-                        </dd>
-                      </div>
+                            {links.athleteDemo && (
+                              <a
+                                className={"u-link"}
+                                href={links.athleteDemo}
+                                target={"_blank"}
+                                rel={"noopener noreferrer"}
+                                style={{ color: "#2ee6f6" }}
+                              >
+                                {copy.CaseStudy.LiveDemo}
+                              </a>
+                            )}
+                            {links.athleteSource && (
+                              <a
+                                className={"u-link"}
+                                href={links.athleteSource}
+                                target={"_blank"}
+                                rel={"noopener noreferrer"}
+                              >
+                                {copy.CaseStudy.Source}
+                              </a>
+                            )}
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                   </header>
-                  <div
-                    data-picture-slot={""}
-                    style={{
-                      width: "100%",
-                      aspectRatio: "16 / 9",
-                      borderRadius: "28px",
-                      background: "#0e0f14",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "#8e8e9c",
-                      fontSize: "14px",
-                      position: "relative",
-                    }}
-                  >
-                    {/* TODO: supply athleteHero in data.js */}
-                    <Picture slot={pictures.athleteHero} />
-                  </div>
+                  {pictures.athleteHero.src && (
+                    <div
+                      data-picture-slot={""}
+                      style={{
+                        width: "100%",
+                        aspectRatio: "16 / 9",
+                        borderRadius: "28px",
+                        background: "#0e0f14",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        display: "grid",
+                        placeItems: "center",
+                        color: "#8e8e9c",
+                        fontSize: "14px",
+                        position: "relative",
+                      }}
+                    >
+                      <Picture slot={pictures.athleteHero} />
+                    </div>
+                  )}
                   <section
                     style={{
                       display: "flex",
@@ -5232,51 +5309,55 @@ export function CaseStudy({ v }) {
                       {copy.CaseStudy.ASimplifiedViewOfHowTheStackFitsTo}
                     </span>
                   </section>
-                  <section
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        "repeat( auto-fit, minmax(min(420px, 100%), 1fr) )",
-                      gap: "16px",
-                    }}
-                  >
-                    <div
-                      data-picture-slot={""}
+                  {(pictures.formCoach.src || pictures.planner.src) && (
+                    <section
                       style={{
-                        width: "100%",
-                        aspectRatio: "4 / 3",
-                        borderRadius: "24px",
-                        background: "#0e0f14",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
                         display: "grid",
-                        placeItems: "center",
-                        color: "#8e8e9c",
-                        fontSize: "14px",
-                        position: "relative",
+                        gridTemplateColumns:
+                          "repeat( auto-fit, minmax(min(420px, 100%), 1fr) )",
+                        gap: "16px",
                       }}
                     >
-                      {/* TODO: supply formCoach in data.js */}
-                      <Picture slot={pictures.formCoach} />
-                    </div>
-                    <div
-                      data-picture-slot={""}
-                      style={{
-                        width: "100%",
-                        aspectRatio: "4 / 3",
-                        borderRadius: "24px",
-                        background: "#0e0f14",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
-                        display: "grid",
-                        placeItems: "center",
-                        color: "#8e8e9c",
-                        fontSize: "14px",
-                        position: "relative",
-                      }}
-                    >
-                      {/* TODO: supply planner in data.js */}
-                      <Picture slot={pictures.planner} />
-                    </div>
-                  </section>
+                      {pictures.formCoach.src && (
+                        <div
+                          data-picture-slot={""}
+                          style={{
+                            width: "100%",
+                            aspectRatio: "4 / 3",
+                            borderRadius: "24px",
+                            background: "#0e0f14",
+                            border: "1px solid rgba(255, 255, 255, 0.08)",
+                            display: "grid",
+                            placeItems: "center",
+                            color: "#8e8e9c",
+                            fontSize: "14px",
+                            position: "relative",
+                          }}
+                        >
+                          <Picture slot={pictures.formCoach} />
+                        </div>
+                      )}
+                      {pictures.planner.src && (
+                        <div
+                          data-picture-slot={""}
+                          style={{
+                            width: "100%",
+                            aspectRatio: "4 / 3",
+                            borderRadius: "24px",
+                            background: "#0e0f14",
+                            border: "1px solid rgba(255, 255, 255, 0.08)",
+                            display: "grid",
+                            placeItems: "center",
+                            color: "#8e8e9c",
+                            fontSize: "14px",
+                            position: "relative",
+                          }}
+                        >
+                          <Picture slot={pictures.planner} />
+                        </div>
+                      )}
+                    </section>
+                  )}
                   <section
                     style={{
                       display: "flex",
@@ -5306,13 +5387,12 @@ export function CaseStudy({ v }) {
                         color: "#b4b4c2",
                       }}
                     >
-                      {copy.CaseStudy.ADDYOURNOTESWhatWasHardestToBuildT}
+                      {copy.CaseStudy.athleteNotes}
                     </p>
                   </section>
                   <button
                     type={"button"}
                     onClick={v.openFluid}
-                    data-cursor-label={"Next"}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
@@ -5524,7 +5604,7 @@ export function CaseStudy({ v }) {
                             rel={"noopener noreferrer"}
                             style={{ color: "#2ee6f6" }}
                           >
-                            {copy.CaseStudy.LiveDemo}
+                            {copy.CaseStudy.bookDemo}
                           </a>
                         </dd>
                       </div>
@@ -5581,7 +5661,6 @@ export function CaseStudy({ v }) {
                         type={"button"}
                         className={"btn-primary"}
                         onClick={v.runFlow}
-                        data-cursor-label={"Run"}
                         style={{
                           height: "52px",
                           padding: "0 24px",
@@ -6101,13 +6180,12 @@ export function CaseStudy({ v }) {
                         color: "#b4b4c2",
                       }}
                     >
-                      {copy.CaseStudy.ADDYOURNOTESWhatWasHardestToBuildT2}
+                      {copy.CaseStudy.fluidNotes}
                     </p>
                   </section>
                   <button
                     type={"button"}
                     onClick={v.openPhysio}
-                    data-cursor-label={"Next"}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
@@ -6502,121 +6580,122 @@ export function Assistant({ v }) {
     </>
   );
 }
-export const Dock = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "toggleAi"|"toggleTerm"|"toggleSound"|"soundLabel"|"soundOn"|"soundOff">} v */ function Dock(v) {
-  return (
-    <>
-      <div
-        role={"toolbar"}
-        aria-label={copy.Dock.Extras}
-        className={"dock"}
-        style={{
-          position: "fixed",
-          right: "24px",
-          bottom: "24px",
-          zIndex: "96",
-          display: "flex",
-          gap: "4px",
-          padding: "6px",
-          borderRadius: "999px",
-          background: "rgba(12, 12, 16, 0.78)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          border: "1px solid rgba(255, 255, 255, 0.1)",
-        }}
-      >
-        <button
-          type={"button"}
-          className={"dock-btn"}
-          onClick={v.toggleAi}
-          aria-label={copy.Dock.AskThePortfolioAssistant}
-          data-cursor-label={"Ask"}
+export const Dock = memo(
+  /** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "toggleAi"|"toggleTerm"|"toggleSound"|"soundLabel"|"soundOn"|"soundOff">} v */ function Dock(
+    v,
+  ) {
+    return (
+      <>
+        <div
+          role={"toolbar"}
+          aria-label={copy.Dock.Extras}
+          className={"dock"}
+          style={{
+            position: "fixed",
+            right: "24px",
+            bottom: "24px",
+            zIndex: "96",
+            display: "flex",
+            gap: "4px",
+            padding: "6px",
+            borderRadius: "999px",
+            background: "rgba(12, 12, 16, 0.78)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+          }}
         >
-          <svg
-            aria-hidden={"true"}
-            width={"18"}
-            height={"18"}
-            viewBox={"0 0 24 24"}
-            fill={"none"}
-            stroke={"currentColor"}
-            strokeWidth={"1.8"}
-            strokeLinecap={"round"}
-            strokeLinejoin={"round"}
+          <button
+            type={"button"}
+            className={"dock-btn"}
+            onClick={v.toggleAi}
+            aria-label={copy.Dock.AskThePortfolioAssistant}
           >
-            <path
-              d={
-                "M12 3l1.8 4.9L19 9.7l-4.2 3 1.4 5.3L12 15l-4.2 3 1.4-5.3L5 9.7l5.2-1.8z"
-              }
-            />
-          </svg>
-          <span className={"hide-sm"}>{copy.Dock.AskAI}</span>
-        </button>
-        <button
-          type={"button"}
-          className={"dock-btn"}
-          onClick={v.toggleTerm}
-          aria-label={copy.Dock.OpenTerminal}
-          data-cursor-label={"Terminal"}
-        >
-          <svg
-            aria-hidden={"true"}
-            width={"18"}
-            height={"18"}
-            viewBox={"0 0 24 24"}
-            fill={"none"}
-            stroke={"currentColor"}
-            strokeWidth={"1.8"}
-            strokeLinecap={"round"}
-            strokeLinejoin={"round"}
+            <svg
+              aria-hidden={"true"}
+              width={"18"}
+              height={"18"}
+              viewBox={"0 0 24 24"}
+              fill={"none"}
+              stroke={"currentColor"}
+              strokeWidth={"1.8"}
+              strokeLinecap={"round"}
+              strokeLinejoin={"round"}
+            >
+              <path
+                d={
+                  "M12 3l1.8 4.9L19 9.7l-4.2 3 1.4 5.3L12 15l-4.2 3 1.4-5.3L5 9.7l5.2-1.8z"
+                }
+              />
+            </svg>
+            <span className={"hide-sm"}>{copy.Dock.AskAI}</span>
+          </button>
+          <button
+            type={"button"}
+            className={"dock-btn"}
+            onClick={v.toggleTerm}
+            aria-label={copy.Dock.OpenTerminal}
           >
-            <path d={"M4 17l6-5-6-5"} />
-            <path d={"M12 19h8"} />
-          </svg>
-        </button>
-        <button
-          type={"button"}
-          className={"dock-btn"}
-          onClick={v.toggleSound}
-          aria-label={v.soundLabel}
-          aria-pressed={v.soundOn}
-          data-cursor-label={"Sound"}
-        >
-          {v.soundOn && (
-            <>
-              <svg
-                aria-hidden={"true"}
-                width={"18"}
-                height={"18"}
-                viewBox={"0 0 24 24"}
-                fill={"none"}
-                stroke={"#2EE6F6"}
-                strokeWidth={"1.8"}
-                strokeLinecap={"round"}
-              >
-                <path d={"M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4"} />
-              </svg>
-            </>
-          )}
-          {v.soundOff && (
-            <>
-              <svg
-                aria-hidden={"true"}
-                width={"18"}
-                height={"18"}
-                viewBox={"0 0 24 24"}
-                fill={"none"}
-                stroke={"currentColor"}
-                strokeWidth={"1.8"}
-                strokeLinecap={"round"}
-              >
-                <path d={"M3 12h18"} />
-              </svg>
-            </>
-          )}
-        </button>
-      </div>
-    </>
-  );
-});
+            <svg
+              aria-hidden={"true"}
+              width={"18"}
+              height={"18"}
+              viewBox={"0 0 24 24"}
+              fill={"none"}
+              stroke={"currentColor"}
+              strokeWidth={"1.8"}
+              strokeLinecap={"round"}
+              strokeLinejoin={"round"}
+            >
+              <path d={"M4 17l6-5-6-5"} />
+              <path d={"M12 19h8"} />
+            </svg>
+          </button>
+          <button
+            type={"button"}
+            className={"dock-btn"}
+            onClick={v.toggleSound}
+            aria-label={v.soundLabel}
+            aria-pressed={v.soundOn}
+          >
+            {v.soundOn && (
+              <>
+                <svg
+                  aria-hidden={"true"}
+                  width={"18"}
+                  height={"18"}
+                  viewBox={"0 0 24 24"}
+                  fill={"none"}
+                  stroke={"#2EE6F6"}
+                  strokeWidth={"1.8"}
+                  strokeLinecap={"round"}
+                >
+                  <path d={"M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4"} />
+                </svg>
+              </>
+            )}
+            {v.soundOff && (
+              <>
+                <svg
+                  aria-hidden={"true"}
+                  width={"18"}
+                  height={"18"}
+                  viewBox={"0 0 24 24"}
+                  fill={"none"}
+                  stroke={"currentColor"}
+                  strokeWidth={"1.8"}
+                  strokeLinecap={"round"}
+                >
+                  <path d={"M3 12h18"} />
+                </svg>
+              </>
+            )}
+          </button>
+        </div>
+      </>
+    );
+  },
+);
 export function Toast({ v }) {
   return (
     <>
@@ -6851,62 +6930,6 @@ export function Loader({ v }) {
           </div>
         </>
       )}
-    </>
-  );
-}
-export function Cursor({ v }) {
-  return (
-    <>
-      <div
-        data-cursor={""}
-        aria-hidden={"true"}
-        style={{
-          position: "fixed",
-          left: "0",
-          top: "0",
-          width: "38px",
-          height: "38px",
-          margin: "-19px 0 0 -19px",
-          border: "1px solid rgba(46, 230, 246, 0.85)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-          zIndex: "230",
-          opacity: "0",
-          transform: "translate3d(-100px, -100px, 0)",
-          transition: "opacity 0.3s ease, background 0.25s ease",
-          willChange: "transform",
-          display: "grid",
-          placeItems: "center",
-          background: "rgba(6, 6, 8, 0.35)",
-          backdropFilter: "blur(6px)",
-          WebkitBackdropFilter: "blur(6px)",
-        }}
-      >
-        {v.hasCursorLabel && (
-          <>
-            <span
-              style={{
-                fontFamily: "var(--mono)",
-                fontSize: "10.5px",
-                fontWeight: "500",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "#ececf1",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {v.cursorLabel}
-            </span>
-          </>
-        )}
-      </div>
-    </>
-  );
-}
-export function CursorDot() {
-  return (
-    <>
-      <div data-cursor-dot={""} aria-hidden={"true"} />
     </>
   );
 }

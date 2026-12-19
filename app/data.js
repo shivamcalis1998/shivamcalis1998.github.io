@@ -5,34 +5,35 @@ export const profile = {
     "Full-stack development, generative AI and agentic tools by Shivam Swami, including PhysioFlow, Calisthenics Athlete OS and FluidGPT.",
 };
 export const resumeFile = "Shivam_Swami_Resume.pdf";
-// TODO: Replace each # with its public URL.
+const github = "https://github.com/shivamcalis1998";
 export const links = {
-  github: "#",
-  physioDemo: "#",
-  physioSource: "#",
-  athleteDemo: "#",
-  athleteSource: "#",
-  fluidDemo: "#",
-  fluidCase: "#",
-  nykaaDemo: "#",
-  nykaaCode: "#",
-  hypergroDemo: "#",
-  hypergroCode: "#",
-  weatherDemo: "#",
-  weatherCode: "#",
-  farmDemo: "#",
-  farmCode: "#",
-  disneyDemo: "#",
-  disneyCode: "#",
-  destinDemo: "#",
-  destinCode: "#",
-  linkedin: "#",
-  instagram: "#",
-  twitter: "#",
+  github,
+  linkedin: "https://www.linkedin.com/in/shivam-swami-945473247/",
+  instagram: "https://www.instagram.com/imshivmswami/",
+  twitter: "https://x.com/meshivam07",
+  physioDemo: null,
+  physioSource: null,
+  athleteDemo: null,
+  athleteSource: null,
+  fluidDemo: "https://fluid.ai/demo",
+  nykaaDemo: "/media/nykaa.png",
+  nykaaCode: github + "/Nykaa-clone",
+  hypergroDemo: "https://hypergro-video-assignment.vercel.app/",
+  hypergroCode: github + "/Hypergro-video-assignment",
+  weatherDemo: "/weather/",
+  weatherCode: "/weather/#source",
+  farmDemo: "https://agriculture-orcin.vercel.app/",
+  farmCode: "https://github.com/Dipanshu-verma/Agriculture-Farm-Template",
+  disneyDemo: "/media/disney.jpg",
+  disneyCode: github + "/Disney-plus-clone",
+  oestinDemo: "https://team-oestin.netlify.app/",
+  oestinCode: github + "/OESTIN-Hotel-Events-Template",
 };
-// TODO: add local image URLs under public/.
 export const pictures = {
-  portrait: { src: null, alt: "Your portrait" },
+  portrait: {
+    src: "/media/portrait.png",
+    alt: "Shivam Swami in a navy suit and striped tie",
+  },
   physioHero: { src: null, alt: "PhysioFlow — hero screenshot" },
   anatomy: { src: null, alt: "Screenshot — anatomy explorer" },
   dashboard: { src: null, alt: "Screenshot — dashboard" },
@@ -119,12 +120,12 @@ export const copy = {
       "From full-stack development to GenAI — I build the interfaces where",
     peopleMeetAI: "people meet AI.",
     IStartedByBuildingResponsiveWebsit:
-      "I started by building responsive websites and working with developers to improve how people use them. At Fluid AI I build chat interfaces, JavaScript SDKs and the integrations that connect AI agents to enterprise data.",
+      "I started as a freelance full-stack developer. Today I’m a Software Engineer at Fluid AI in Gurugram, where I build chat interfaces and connect AI agents to enterprise data. Splitting our chatbot SDK into smaller modules cut its bundle size by 30% and load time by 40%.",
     OutsideWorkIShipProductGradeSidePr:
-      "Outside work I ship product-grade side projects — a physiotherapy workspace with a 3D anatomy explorer, and a training OS with an on-device form coach.",
+      "Outside work, I built PhysioFlow to help therapists map pain and prescribe exercises, and Calisthenics Athlete OS to help athletes review their form and plan training.",
     item2023: "2023",
     StartedFreelancing: "Started freelancing",
-    item10: "10",
+    projectCount: "9",
     PortfolioProjects: "Portfolio projects",
     item28: "28",
     PublicRepositories: "Public repositories",
@@ -136,21 +137,21 @@ export const copy = {
     symbol: "←",
     NextEntry: "Next entry",
     symbol2: "→",
-    STARTPresent: "[START] — Present",
-    FullStackGenAIDeveloper: "Full-stack & GenAI Developer",
+    fluidDates: "Mar 2024 — Present",
+    FullStackGenAIDeveloper: "Software Engineer",
     FluidAI: "Fluid AI",
     ChatInterfacesJavaScriptSDKsAndMCP:
       "Chat interfaces, JavaScript SDKs and MCP integrations that connect agents to enterprise data. Built live Mermaid diagram rendering for streamed (SSE) chat responses.",
-    item2023END: "2023 — [END]",
-    FreelanceWebDeveloper: "Freelance Web Developer",
+    freelanceDates: "Aug 2023 — Mar 2024",
+    FreelanceWebDeveloper: "Freelance Full-Stack Developer",
     Independent: "Independent",
     ResponsiveWebsitesForClientsWorkin:
-      "Responsive websites for clients, working with developers to improve how people use them — from landing pages to storefront and streaming clones.",
-    YEARYEAR: "[YEAR] — [YEAR]",
-    YOURDEGREE: "[YOUR DEGREE]",
-    YOURCOLLEGE: "[YOUR COLLEGE]",
+      "I built responsive React and Tailwind pages, lazy-loaded galleries and a searchable FAQ. The FAQ reduced support tickets by 40%.",
+    degreeDates: "Jul 2020 — Jun 2023",
+    degree: "Bachelor of Science",
+    university: "Maharaja Ganga Singh University, Bikaner",
     EducationWith200DataStructuresAlgo:
-      "Education — with 200+ data-structures & algorithms problems solved alongside.",
+      "BSc · 74.66%. I also completed the Full Stack Development course at Masai School, Bangalore, from December 2022 to August 2023.",
   },
   Skills: {
     item02Skills: "(02) — Skills",
@@ -186,6 +187,9 @@ export const copy = {
     JavaScript: "JavaScript",
     TypeScript: "TypeScript",
     Java: "Java",
+    Python: "Python",
+    SQL: "SQL",
+    Express: "Express.js",
     HTMLCSS: "HTML & CSS",
     SoftSkills: "Soft skills",
     item01: "01",
@@ -235,6 +239,8 @@ export const copy = {
     LiveDemo: "Live demo",
     symbol3: "↗",
     SourceCode: "Source code ↗",
+    preview: "Preview",
+    bookDemo: "Book demo",
     item02: "02",
     MovementInteractive: "Movement · Interactive",
     CalisthenicsAthleteOS: "Calisthenics Athlete OS",
@@ -250,10 +256,10 @@ export const copy = {
     MCP: "MCP",
     JavaScript: "JavaScript",
     SSE: "SSE",
-    CaseStudy2: "Case study ↗",
+
     ThatSTheHighlights: "That's the highlights",
     SixMoreBuildsBelowStorefrontsPlaye:
-      "Six more builds below — storefronts, players and tools, each with a live demo.",
+      "Six more builds below — storefronts, players and tools, with demos and previews.",
     MoreProjects: "#more-projects",
     BrowseMoreProjects: "Browse more projects ↓",
     GoToProject1PhysioFlow: "Go to project 1: PhysioFlow",
@@ -262,7 +268,7 @@ export const copy = {
     GoToProject3FluidGPTIntegrations: "Go to project 3: FluidGPT integrations",
     MoreProjects2: "More projects",
     EveryProjectOpensItsLiveDemoInANew:
-      "Every project opens its live demo in a new tab.",
+      "Demos and archived previews open in a new tab.",
     item04WebApp: "04 · Web app",
     NykaaClone: "Nykaa clone",
     ACollaborativeStorefrontForBrowsin:
@@ -289,9 +295,9 @@ export const copy = {
     AResponsiveRecreationOfAStreamingB:
       "A responsive recreation of a streaming browse experience.",
     item09WebApp: "09 · Web app",
-    DestinClone: "Destin clone",
+    OestinClone: "Oestin clone",
     ATravelWebsiteForExploringABeachDe:
-      "A travel website for exploring a beach destination.",
+      "A hotel website for browsing rooms, amenities and event spaces.",
   },
   Contact: {
     item04Contact: "(04) — Contact",
@@ -335,14 +341,16 @@ export const copy = {
     APhysiotherapyWorkspaceWithA3DAnat:
       "A physiotherapy workspace with a 3D anatomy explorer, exercise prescriptions, appointments and patient recovery reports — patient and therapist dashboards in one place.",
     Role: "Role",
-    YOURROLE: "[YOUR ROLE]",
-    Year: "Year",
-    YEAR: "[YEAR]",
+    projectRole: "Full-stack developer",
+    focus: "Focus",
+    physioFocus: "Patient care and recovery",
+    athleteFocus: "Movement analysis and training",
     Stack: "Stack",
     NextJsSupabaseThreeJs: "Next.js · Supabase · Three.js",
     Links: "Links",
     LiveDemo: "Live demo ↗",
     Source: "Source ↗",
+    bookDemo: "Book a demo ↗",
     WhatItDoes: "What it does",
     item01: "01",
     item3DAnatomyExplorer: "3D anatomy explorer",
@@ -370,8 +378,10 @@ export const copy = {
     ASimplifiedViewOfHowTheStackFitsTo:
       "A simplified view of how the stack fits together.",
     ChallengesLearnings: "Challenges & learnings",
-    ADDYOURNOTESWhatWasHardestToBuildT:
-      "[ADD YOUR NOTES — what was hardest to build, the decisions you made and what you would do differently.]",
+    physioNotes:
+      "A therapist needs to record where pain occurs, while a patient needs a clear exercise plan. I connected the 3D pain map to exercise prescriptions and kept the two dashboards separate with role-based access. The same recovery records feed the PDF reports.",
+    athleteNotes:
+      "A live session needs feedback as the athlete moves. A recorded clip needs a review the athlete can revisit. I used MediaPipe landmarks for both inputs and applied exercise-specific checks. The planner keeps sets, reps and rest periods together, while PostgreSQL row-level security separates each athlete’s history.",
     NextCaseStudy: "Next case study",
     CalisthenicsAthleteOS: "Calisthenics Athlete OS",
     symbol2: "→",
@@ -403,7 +413,7 @@ export const copy = {
     item03GenerativeAIFluidAI: "03 · Generative AI · Fluid AI",
     MyWorkAtFluidAIConnectsAgentsToEnt:
       "My work at Fluid AI connects agents to enterprise data and renders Mermaid diagrams as chat responses stream in — chat interfaces, JavaScript SDKs and MCP integrations.",
-    FullStackGenAIDeveloper: "Full-stack & GenAI Developer",
+    FullStackGenAIDeveloper: "Software Engineer",
     Company: "Company",
     FluidAI: "Fluid AI",
     MCPJavaScriptSSEMermaid: "MCP · JavaScript · SSE · Mermaid",
@@ -438,8 +448,8 @@ export const copy = {
     LiveMermaidRendering: "Live Mermaid rendering",
     DiagramsThatRenderWhileTheResponse:
       "Diagrams that render while the response is still streaming over SSE.",
-    ADDYOURNOTESWhatWasHardestToBuildT2:
-      "[ADD YOUR NOTES — what was hardest to build, the decisions you made and what you would do differently. Keep anything confidential to Fluid AI out.]",
+    fluidNotes:
+      "A streamed reply can contain only part of a Mermaid diagram. Rendering every incoming fragment caused race conditions. I added progressive rendering to the SSE chat flow, which cut diagram glitches by 70%.",
   },
   Terminal: {
     Terminal: "Terminal",
@@ -543,19 +553,19 @@ export const KB = {
       desc: "A responsive recreation of a streaming browse experience.",
     },
     {
-      id: "destin",
-      name: "Destin clone",
+      id: "oestin",
+      name: "Oestin clone",
       tag: "Web app",
       stack: "Responsive website",
-      desc: "A travel website for exploring a beach destination.",
+      desc: "A hotel website for browsing rooms, amenities and event spaces.",
     },
   ],
   skills: {
     "Front-end": "React, Next.js, Three.js, Tailwind CSS, Redux",
-    "Back-end & data": "Node.js, Supabase, PostgreSQL, MongoDB",
+    "Back-end & data": "Node.js, Express.js, Supabase, PostgreSQL, MongoDB",
     "GenAI & real-time":
       "Model Context Protocol, Server-Sent Events, MediaPipe, Mermaid",
-    Languages: "JavaScript, TypeScript, Java, HTML & CSS",
+    Languages: "Python, JavaScript, TypeScript, SQL, Java, HTML & CSS",
   },
   soft: "Teamwork, Communication, Creativity, Problem solving, Project management",
 };
@@ -574,7 +584,7 @@ export const QA = [
   },
   {
     k: ["fluid", "current", "job", "work", "company", "role", "doing", "now"],
-    a: "At Fluid AI, Shivam works as a full-stack & GenAI developer: chat interfaces, JavaScript SDKs and MCP integrations that connect agents to enterprise data. He built live Mermaid diagram rendering for chat responses streamed over Server-Sent Events.",
+    a: "At Fluid AI, Shivam works as a Software Engineer building chat interfaces, JavaScript SDKs and MCP integrations that connect agents to enterprise data. He built live Mermaid diagram rendering for chat responses streamed over Server-Sent Events.",
   },
   {
     k: ["physioflow", "physio", "physiotherapy", "anatomy", "healthcare"],
@@ -610,7 +620,7 @@ export const QA = [
   },
   {
     k: ["projects", "portfolio", "built", "build", "made", "work samples"],
-    a: "Featured: PhysioFlow, Calisthenics Athlete OS and FluidGPT integrations. More: Nykaa clone, Hypergro video player, City weather forecast, Agriculture Farm, Disney+ clone and Destin clone, each with a live demo link.",
+    a: "Featured: PhysioFlow, Calisthenics Athlete OS and FluidGPT integrations. More: Nykaa clone, Hypergro video player, City weather forecast, Agriculture Farm, Disney+ clone and Oestin clone, with demos or archived previews.",
   },
   {
     k: [
@@ -622,7 +632,7 @@ export const QA = [
       "know",
       "languages",
     ],
-    a: "Front-end: React, Next.js, Three.js, Tailwind CSS, Redux. Back-end & data: Node.js, Supabase, PostgreSQL, MongoDB. GenAI & real-time: MCP, Server-Sent Events, MediaPipe, Mermaid. Languages: JavaScript, TypeScript, Java, HTML & CSS.",
+    a: "Front-end: React, Next.js, Three.js, Tailwind CSS, Redux. Back-end & data: Node.js, Express.js, Supabase, PostgreSQL, MongoDB. GenAI & real-time: MCP, Server-Sent Events, MediaPipe, Mermaid. Languages: Python, JavaScript, TypeScript, SQL, Java, HTML & CSS.",
   },
   {
     k: [
@@ -675,11 +685,11 @@ export const QA = [
       "timeline",
       "years",
     ],
-    a: "He started freelancing in 2023, building responsive websites for clients. He then joined Fluid AI, where he works on full-stack and GenAI products. Exact dates are on his resume.",
+    a: "Shivam freelanced as a full-stack developer from August 2023 to March 2024. In March 2024 he joined Fluid AI in Gurugram as a Software Engineer.",
   },
   {
     k: ["education", "degree", "college", "university", "study", "studied"],
-    a: "His education details are on his resume. They are not written into this portfolio yet.",
+    a: "Shivam earned a Bachelor of Science at Maharaja Ganga Singh University, Bikaner (July 2020 to June 2023, 74.66%). He also completed the Full Stack Development course at Masai School, Bangalore (December 2022 to August 2023).",
   },
   {
     k: ["dsa", "algorithms", "leetcode", "problems", "competitive"],
@@ -826,7 +836,7 @@ export const mapNodes = [
     id: "freelance",
     label: "Freelance",
     kind: "Role",
-    desc: "Freelance web developer since 2023: responsive websites for clients.",
+    desc: "Freelance full-stack developer, August 2023 to March 2024: responsive websites for clients.",
   },
   { id: "react", label: "React", kind: "Front-end" },
   { id: "next", label: "Next.js", kind: "Front-end" },
@@ -889,6 +899,7 @@ export const moreProjects = [
     title: copy.Projects.NykaaClone,
     description: copy.Projects.ACollaborativeStorefrontForBrowsin,
     stack: copy.Projects.HTMLCSSJavaScript,
+    preview: true,
     demo: links.nykaaDemo,
     code: links.nykaaCode,
   },
@@ -921,16 +932,17 @@ export const moreProjects = [
     title: copy.Projects.DisneyClone,
     description: copy.Projects.AResponsiveRecreationOfAStreamingB,
     stack: copy.Projects.ResponsiveWebsite,
+    preview: true,
     demo: links.disneyDemo,
     code: links.disneyCode,
   },
   {
     category: copy.Projects.item09WebApp,
-    title: copy.Projects.DestinClone,
+    title: copy.Projects.OestinClone,
     description: copy.Projects.ATravelWebsiteForExploringABeachDe,
     stack: copy.Projects.ResponsiveWebsite,
-    demo: links.destinDemo,
-    code: links.destinCode,
+    demo: links.oestinDemo,
+    code: links.oestinCode,
   },
 ];
 
@@ -978,9 +990,10 @@ export const messages = {
   caseStudy: " case study…",
   moreProjects: "Its live demo is in More projects. Scrolling there…",
   softSkills: "Soft skills: ",
-  currentJob: "[START] — Present   Full-stack & GenAI Developer · Fluid AI",
-  freelance: "2023 — [END]        Freelance Web Developer",
-  education: "[YEAR] — [YEAR]     [YOUR DEGREE] · [YOUR COLLEGE]",
+  currentJob: "Mar 2024 — Present   Software Engineer · Fluid AI",
+  freelance: "Aug 2023 — Mar 2024        Freelance Full-Stack Developer",
+  education:
+    "Jul 2020 — Jun 2023     Bachelor of Science · Maharaja Ganga Singh University, Bikaner",
   resumeOpening: "Opening the resume in a new tab and downloading it…",
   email: "Email  ",
   phone: "Phone  ",
