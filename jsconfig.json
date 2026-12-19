@@ -10,8 +10,5 @@
     "skipLibCheck": true,
     "maxNodeModuleJsDepth": 0
   },
-  "include": [
-    "app/**/*.js",
-    "app/**/*.jsx"
-  ]
+  "include": ["app/**/*.js", "app/**/*.jsx"]
 }

@@ -70,7 +70,8 @@ function startExperience(els) {
   const FONT_M = fonts.getPropertyValue("--mono");
 
   /* ---------- adaptive rendering: tier from device hints, refined by measured frame rate ---------- */
-  var mem = ("deviceMemory" in navigator ? Number(navigator.deviceMemory) : 0) || 8,
+  var mem =
+      ("deviceMemory" in navigator ? Number(navigator.deviceMemory) : 0) || 8,
     cores = navigator.hardwareConcurrency || 8,
     coarse = !fine;
   var tier = 2;
@@ -192,7 +193,10 @@ function startExperience(els) {
     let environment;
     if (opts.env) {
       var pm = new T.PMREMGenerator(renderer);
-      const room = new T.RoomEnvironment(); environment = pm.fromScene(room, 0.04); scene.environment = environment.texture; room.dispose();
+      const room = new T.RoomEnvironment();
+      environment = pm.fromScene(room, 0.04);
+      scene.environment = environment.texture;
+      room.dispose();
       pm.dispose();
     }
     var composer = null,
@@ -269,6 +273,7 @@ function startExperience(els) {
         function (es) {
           es.forEach(function (e) {
             sc.visible = e.isIntersecting;
+            if (sc.visible && self._reduce) renderOne(sc, 2, 0);
           });
         },
         { rootMargin: "150px" },
@@ -315,18 +320,28 @@ function startExperience(els) {
       canvas.addEventListener("pointerdown", down);
       canvas.addEventListener("pointermove", mv);
       canvas.addEventListener("pointerup", up);
-      const cancel = () => { sc.dragging = false }; canvas.addEventListener("pointercancel",cancel);
+      const cancel = () => {
+        sc.dragging = false;
+      };
+      canvas.addEventListener("pointercancel", cancel);
       self._cleanups.push(function () {
-        canvas.removeEventListener("pointercancel",cancel); canvas.removeEventListener("pointerdown", down);
+        canvas.removeEventListener("pointercancel", cancel);
+        canvas.removeEventListener("pointerdown", down);
         canvas.removeEventListener("pointermove", mv);
         canvas.removeEventListener("pointerup", up);
       });
     }
     self._cleanups.push(function () {
       scene.traverse((o) => {
-        if(o instanceof T.Light) o.shadow?.dispose();
-if(!(o instanceof T.Mesh || o instanceof T.Sprite || o instanceof T.Line || o instanceof T.Points))return;
-o.geometry?.dispose();
+        if (o instanceof T.Light) o.shadow?.dispose();
+        if (!(
+          o instanceof T.Mesh ||
+          o instanceof T.Sprite ||
+          o instanceof T.Line ||
+          o instanceof T.Points
+        ))
+          return;
+        o.geometry?.dispose();
 
         if (o instanceof T.InstancedMesh) o.dispose();
         for (const mat of [].concat(o.material || [])) {
@@ -421,7 +436,8 @@ o.geometry?.dispose();
   var heroSc = make(
     els.hero,
     {
-      env:true, fov: 32,
+      env: true,
+      fov: 32,
       bloom: 0.28,
       bloomRadius: 0.4,
       threshold: 0.95,
@@ -671,11 +687,12 @@ o.geometry?.dispose();
         mWorld = new T.Vector3();
       sc.onResize = function () {
         root.scale.setScalar(
-          sc.aspect < 0.9
+          sc.w <= 860 || sc.aspect < 0.9
             ? Math.max(0.42, Math.min(0.62, sc.aspect * 0.8))
             : Math.max(0.5, Math.min(1, sc.aspect * 0.72)),
         );
-        baseY = sc.aspect < 0.9 ? (sc.h < 700 ? 1.65 : 1.45) : 0.95;
+        baseY =
+          sc.w <= 860 || sc.aspect < 0.9 ? (sc.h < 700 ? 1.65 : 1.45) : 0.95;
         dustMat.uniforms.uPx.value = sc.h * Q.dpr * 1.1;
       };
       sc.pulse = function () {
@@ -1600,7 +1617,8 @@ o.geometry?.dispose();
           shadowAll(pv);
           stitchMat &&
             pv.children.forEach(function (m) {
-              if (m instanceof T.Mesh && m.material === stitchMat) m.castShadow = false;
+              if (m instanceof T.Mesh && m.material === stitchMat)
+                m.castShadow = false;
             });
           ringsG.add(pv);
           pivots.push({ g: pv, ph: k * 1.7 });
@@ -1761,7 +1779,7 @@ o.geometry?.dispose();
             color: 0xd8fbfd,
             transmission: 1,
             thickness: 0.6,
-            
+
             ior: 1.45,
             attenuationColor: new T.Color(0x9fe9ef),
             attenuationDistance: 2.4,
@@ -1910,7 +1928,7 @@ o.geometry?.dispose();
           camP.copy(lapCamP).lerp(projCamP, k);
           camT.copy(lapCamT).lerp(projCamT, k);
           var dist = camP.distanceTo(camT);
-          if (a < 1.05) {
+          if (sc.w <= 860 || a < 1.05) {
             // narrow screens: fit the current model into the area above the caption, by pulling the camera back
             var avail = Math.max(0.34, Math.min(0.8, (sc.h - 300) / sc.h));
             var hT = k < 0.5 ? 1.7 : p < 0.45 ? 4.6 : 3.1;
@@ -2055,7 +2073,17 @@ o.geometry?.dispose();
   );
 
   /* =================== NEURAL MAP: technologies, projects and roles =================== */
-  var NODES = mapNodes.map((node) => ({ ...node, i:0, nb:[], pos:null, mat:null, base:null, mesh:null, tex:null, spr:null }));
+  var NODES = mapNodes.map((node) => ({
+    ...node,
+    i: 0,
+    nb: [],
+    pos: null,
+    mat: null,
+    base: null,
+    mesh: null,
+    tex: null,
+    spr: null,
+  }));
   var byId = {};
   NODES.forEach(function (n, i) {
     n.i = i;
@@ -2243,8 +2271,7 @@ o.geometry?.dispose();
             }),
           ),
         );
-        var hover = null,
-          picked = null,
+        var picked = null,
           last = null,
           wp = new T.Vector3(),
           targets = NODES.map(function (n) {
@@ -2255,11 +2282,20 @@ o.geometry?.dispose();
             }),
           );
         var turnTo = null;
-        sc.onTap = function () {
-          var n = hover;
+        function hitNode() {
+          if (!setNdc(sc)) return null;
+          ray.setFromCamera(ndc, camera);
+          return (
+            ray.intersectObjects(targets, false)[0]?.object.userData.n || null
+          );
+        }
+        sc.onTap = function (e) {
+          onMove(e);
+          var n = hitNode();
           if (!n) {
             picked = null;
             turnTo = null;
+            if (self._reduce) renderOne(sc, 2, 0);
             return;
           }
           picked = picked === n ? null : n;
@@ -2273,6 +2309,10 @@ o.geometry?.dispose();
             turnTo = cur + d;
             sc.velY = 0;
           } else turnTo = null;
+          if (self._reduce) {
+            if (turnTo != null) sc.rotY = turnTo;
+            renderOne(sc, 2, 0);
+          }
           sfx("click");
         };
         sc.onResize = function () {
@@ -2289,14 +2329,8 @@ o.geometry?.dispose();
           g.rotation.y = sc.rotY;
           g.rotation.x = 0.12 + sc.rotX;
           g.position.x = sc.aspect > 1.3 ? 0.9 : 0;
-          var h = null;
-          if (setNdc(sc)) {
-            ray.setFromCamera(ndc, camera);
-            var hits = ray.intersectObjects(targets, false);
-            if (hits.length) h = hits[0].object.userData.n;
-          }
-          hover = h;
-          var focus = h || picked;
+          var h = fine && !self._reduce ? hitNode() : null;
+          var focus = picked || h;
           if (focus !== last) {
             last = focus;
             self.setState({
@@ -2448,6 +2482,7 @@ o.geometry?.dispose();
     });
     var gs = gsap,
       o = { p: 0 };
+    self._cleanups.push(() => gs.killTweensOf(o));
     gs.to(o, {
       p: 1,
       duration: 0.6,
@@ -2482,6 +2517,7 @@ o.geometry?.dispose();
     var o = { p: 0.9 };
     fx.prog = 0.9;
     fxDraw();
+    self._cleanups.push(() => gsap.killTweensOf(o));
     gsap.to(o, {
       p: 0,
       duration: 1.3,
@@ -2641,7 +2677,7 @@ o.geometry?.dispose();
     if (au.ctx) au.ctx.close();
   });
 
-  /* =================== interactions: cursor, magnetic, kinetic type, previews, timeline =================== */
+  /* =================== interactions: cursor, kinetic type, timeline =================== */
   var ring = doc.querySelector("[data-cursor]"),
     dot = doc.querySelector("[data-cursor-dot]");
   var cur = { x: -100, y: -100, label: "" };
@@ -2705,9 +2741,14 @@ o.geometry?.dispose();
       return { el: el, w: 700, y: 0 };
     });
   var kinOn = false;
-  setTimeout(function () {
+  const kineticTimer = setTimeout(function () {
     kinOn = true;
   }, 4500);
+  self._cleanups.push(() => {
+    clearTimeout(kineticTimer);
+    gsap.killTweensOf(letters.map((l) => l.el));
+    gsap.killTweensOf(doc.querySelectorAll("[data-hero-rise]"));
+  });
   var kinetic = function (dt) {
     if (!kinOn || !fine || self._reduce || !letters.length) return;
     var k = dt > 0 ? 1 - Math.pow(0.85, dt * 60) : 1;
@@ -2752,7 +2793,7 @@ o.geometry?.dispose();
       stagger: 0.08,
       delay: 0.25,
       ease: "expo.out",
-      clearProps: "all",
+      clearProps: "transform,opacity",
     });
   };
   // career timeline: drag to scroll with momentum (touch scrolls natively)
@@ -3019,7 +3060,15 @@ o.geometry?.dispose();
     story.p = story.target;
     syncUI(story.p, performance.now());
     scenes.forEach(function (sc) {
-      if (sc !== fxSc) renderOne(sc, 2.0, 0);
+      if (
+        sc !== fxSc &&
+        sc.visible &&
+        !self.state.cs &&
+        !self.state.menuOpen &&
+        !self.state.termOpen &&
+        !self.state.aiOpen
+      )
+        renderOne(sc, 2.0, 0);
     });
   };
   var onScroll = function () {

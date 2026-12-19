@@ -1,11 +1,37 @@
 "use client";
-import { Component } from "react";
+import { Component, createRef } from "react";
 import dynamic from "next/dynamic";
-import { KB, answerQ, TERM_CMDS, resumeFile, FLOW_TXT } from "./data";
+import { messages, KB, answerQ, TERM_CMDS, resumeFile, FLOW_TXT } from "./data";
 import * as UI from "./sections";
 const Experience = dynamic(() => import("./experience"), { ssr: false });
 export default class Portfolio extends Component {
-  state = { scrollMode: true, loading:true,idx:0, fills:[0,0,0],nav:"home",cs:null,flowStep:0,aiMsgs:null,termLines:null,eco:null,loadPct:0,flowRunning:false,chatStream:"",termOpen:false,termInput:"",aiOpen:false,aiInput:"",aiBusy:false,sound:false,cursorLabel:"",toast:"",mapFull:false,ovTop:0,menuOpen:false };
+  state = {
+    scrollMode: true,
+    loading: true,
+    idx: 0,
+    fills: [0, 0, 0],
+    nav: "home",
+    cs: null,
+    flowStep: 0,
+    aiMsgs: null,
+    termLines: null,
+    eco: null,
+    loadPct: 0,
+    flowRunning: false,
+    chatStream: "",
+    termOpen: false,
+    termInput: "",
+    aiOpen: false,
+    aiInput: "",
+    aiBusy: false,
+    sound: false,
+    cursorLabel: "",
+    toast: "",
+    mapFull: false,
+    ovTop: 0,
+    menuOpen: false,
+  };
+  menuButton = createRef();
   _el_hero = null;
   _el_show = null;
   _el_eco = null;
@@ -33,21 +59,40 @@ export default class Portfolio extends Component {
           fontSize: 16,
           lineHeight: 1.55,
           overflowX: "clip",
-
         }}
       >
         <UI.Navigation v={v} />
         <UI.Drawer v={v} />
-        <UI.Hero v={v} />
+        <UI.Hero
+          heroRef={v.heroRef}
+          resumeUrl={v.resumeUrl}
+          openResume={v.openResume}
+        />
         <UI.Marquee />
-        <UI.About v={v} />
-        <UI.Skills v={v} />
+        <UI.About tlPrev={v.tlPrev} tlNext={v.tlNext} />
+        <UI.Skills
+          mapClass={v.mapClass}
+          mapWheel={v.mapWheel}
+          ecoRef={v.ecoRef}
+          ecoKind={v.ecoKind}
+          ecoName={v.ecoName}
+          ecoDesc={v.ecoDesc}
+          toggleMap={v.toggleMap}
+          mapLabel={v.mapLabel}
+        />
         <UI.Projects v={v} />
-        <UI.Contact v={v} />
+        <UI.Contact copyEmail={v.copyEmail} sendMessage={v.sendMessage} />
         <UI.CaseStudy v={v} />
         <UI.Terminal v={v} />
         <UI.Assistant v={v} />
-        <UI.Dock v={v} />
+        <UI.Dock
+          toggleAi={v.toggleAi}
+          toggleTerm={v.toggleTerm}
+          toggleSound={v.toggleSound}
+          soundLabel={v.soundLabel}
+          soundOn={v.soundOn}
+          soundOff={v.soundOff}
+        />
         <UI.Toast v={v} />
         <UI.TransitionCanvas v={v} />
         <UI.Loader v={v} />
@@ -107,7 +152,7 @@ export default class Portfolio extends Component {
       st.aiMsgs || [
         {
           who: "ai",
-          text: "Hi! Ask me anything about Shivam’s work, projects, skills or how to reach him. I answer only from this portfolio.",
+          text: messages.assistantIntro,
         },
       ]
     ).map(function (m) {
@@ -119,10 +164,10 @@ export default class Portfolio extends Component {
       };
     });
     var sugg = [
-      "What does Shivam do at Fluid AI?",
-      "Tell me about PhysioFlow",
-      "What’s his tech stack?",
-      "How can I contact him?",
+      messages.askWork,
+      messages.askPhysio,
+      messages.askStack,
+      messages.askContact,
     ].map(function (q) {
       return {
         q: q,
@@ -134,7 +179,7 @@ export default class Portfolio extends Component {
     var termLines = (
       st.termLines || [
         {
-          t: "shivam.os — type “help” to see commands. Tab completes, ↑ ↓ browse history.",
+          t: messages.terminalIntro,
           c: "#8E8E9C",
         },
       ]
@@ -203,18 +248,16 @@ export default class Portfolio extends Component {
       aiBusy: !!st.aiBusy,
       soundOn: !!st.sound,
       soundOff: !st.sound,
-      soundLabel: st.sound ? "Sound on" : "Sound off",
+      soundLabel: st.sound ? messages.soundOn : messages.soundOff,
       toggleSound: this._h.toggleSound,
       cursorLabel: st.cursorLabel || "",
       hasCursorLabel: !!st.cursorLabel,
       toast: st.toast || "",
       toastOn: st.toast ? 1 : 0,
       ecoHas: !!eco,
-      ecoName: eco ? eco.name : "Pick a node",
-      ecoKind: eco ? eco.kind : "Neural map",
-      ecoDesc: eco
-        ? eco.desc
-        : "Projects, technologies and roles, connected the way they are used. Click any node to pin it and see what it uses; click empty space to clear. Drag to rotate.",
+      ecoName: eco ? eco.name : messages.pickNode,
+      ecoKind: eco ? eco.kind : messages.mapTitle,
+      ecoDesc: eco ? eco.desc : messages.mapHelp,
       mapClass: st.mapFull
         ? st.scrollMode
           ? "eco-panel eco-full"
@@ -240,14 +283,15 @@ export default class Portfolio extends Component {
             fxH: "900px",
           },
       toggleMap: this._h.toggleMap,
-      mapLabel: st.mapFull ? "Close map" : "Full screen",
+      mapLabel: st.mapFull ? messages.closeMap : messages.fullScreen,
       copyEmail: this._h.copyEmail,
       sendMessage: this._h.sendMessage,
       tlPrev: this._h.tlPrev,
       tlNext: this._h.tlNext,
       menuOpen: !!st.menuOpen,
       menuClosed: !st.menuOpen,
-      menuLabel: st.menuOpen ? "Close menu" : "Open menu",
+      menuButton: this.menuButton,
+      menuLabel: st.menuOpen ? messages.closeMenu : messages.openMenu,
       toggleMenu: this._h.toggleMenu,
       closeMenu: this._h.closeMenu,
       menuAi: this._h.menuAi,
@@ -301,7 +345,10 @@ export default class Portfolio extends Component {
         self._closeCase(e);
       },
       caseKey: function (e) {
-        if (e.key === "Escape") {e.preventDefault();self._closeCase();}
+        if (e.key === "Escape") {
+          e.preventDefault();
+          self._closeCase();
+        }
       },
       runFlow: function () {
         self._runFlow();
@@ -351,11 +398,10 @@ export default class Portfolio extends Component {
       mapWheel: function (e) {
         if (self._st().mapFull) {
           e.stopPropagation();
-          if (e.cancelable) e.preventDefault();
         }
       },
       copyEmail: function () {
-        self._copy(KB.email, "Email copied to clipboard");
+        self._copy(KB.email, messages.copiedEmail);
       },
       sendMessage: function (e) {
         self._sendMessage(e);
@@ -462,7 +508,7 @@ export default class Portfolio extends Component {
       type = v("cf-type"),
       msg = v("cf-msg");
     var subject =
-      "Portfolio enquiry" +
+      messages.enquiry +
       (type ? " — " + type : "") +
       (name ? " from " + name : "");
     var body =
@@ -479,7 +525,7 @@ export default class Portfolio extends Component {
       try {
         window.location.assign(url);
       } catch (x) {}
-      self._toastMsg("Draft opened in your email app");
+      self._toastMsg(messages.draftOpened);
     };
     if (this._transition && e)
       this._transition(e.clientX, e.clientY, go, { sound: "send" });
@@ -496,11 +542,19 @@ export default class Portfolio extends Component {
 
   _openCase(id, e) {
     var self = this;
+    clearInterval(this._flowT);
     var x = e && e.clientX != null ? e.clientX : (window.innerWidth || 1) / 2,
       y = e && e.clientY != null ? e.clientY : (window.innerHeight || 1) / 2;
-    if (!this._st().cs) {this._placeOverlay(y);this._caseTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;}
+    if (!this._st().cs) {
+      this._placeOverlay(y);
+      this._caseTrigger =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    }
     var go = function () {
-      if (!self.state.cs) history.pushState({portfolioCase:true},"",location.href);
+      if (!self.state.cs)
+        history.pushState({ portfolioCase: true }, "", location.href);
       self.setState({
         cs: id,
         flowStep: 0,
@@ -520,10 +574,12 @@ export default class Portfolio extends Component {
     else go();
   }
   _closeCase(e) {
-    const restoreFocus = () => this._caseTrigger?.focus({preventScroll:true});
+    const restoreFocus = () =>
+      this._caseTrigger?.focus({ preventScroll: true });
     var self = this;
     var go = function () {
-      if(history.state?.portfolioCase) history.back(); self.setState({ cs: null, flowRunning: false },restoreFocus);
+      if (history.state?.portfolioCase) history.back();
+      self.setState({ cs: null, flowRunning: false }, restoreFocus);
       clearInterval(self._flowT);
       self._lockPage(false);
     };
@@ -541,32 +597,33 @@ export default class Portfolio extends Component {
     var self = this;
     if (this._st().flowRunning) return;
     clearInterval(this._flowT);
-    var answer = "Here’s the order pipeline as a diagram:";
+    var answer = messages.pipeline;
+    if (this._reduce) {
+      this.setState({ flowStep: 8, flowRunning: false, chatStream: answer });
+      return;
+    }
     var step = 0;
     this.setState({ flowStep: 1, flowRunning: true, chatStream: "" });
-    this._flowT = setInterval(
-      function () {
-        step += 1;
-        if (step <= 5) {
-          self.setState({ flowStep: Math.min(5, step + 1) });
-          self._sfx && self._sfx("tick");
-          return;
-        }
-        var k = step - 5;
-        var txt = answer.slice(0, Math.min(answer.length, k * 6));
-        if (txt.length < answer.length) {
-          self.setState({ flowStep: 6, chatStream: txt });
-          return;
-        }
-        if (self._st().flowStep < 7) {
-          self.setState({ flowStep: 7, chatStream: answer });
-          return;
-        }
-        clearInterval(self._flowT);
-        self.setState({ flowStep: 8, flowRunning: false });
-      },
-      this._reduce ? 60 : 420,
-    );
+    this._flowT = setInterval(function () {
+      step += 1;
+      if (step <= 5) {
+        self.setState({ flowStep: Math.min(5, step + 1) });
+        self._sfx && self._sfx("tick");
+        return;
+      }
+      var k = step - 5;
+      var txt = answer.slice(0, Math.min(answer.length, k * 6));
+      if (txt.length < answer.length) {
+        self.setState({ flowStep: 6, chatStream: txt });
+        return;
+      }
+      if (self._st().flowStep < 7) {
+        self.setState({ flowStep: 7, chatStream: answer });
+        return;
+      }
+      clearInterval(self._flowT);
+      self.setState({ flowStep: 8, flowRunning: false });
+    }, 420);
   }
 
   _askAi(q) {
@@ -577,7 +634,7 @@ export default class Portfolio extends Component {
       this._st().aiMsgs || [
         {
           who: "ai",
-          text: "Hi! Ask me anything about Shivam’s work, projects, skills or how to reach him. I answer only from this portfolio.",
+          text: messages.assistantIntro,
         },
       ]
     ).concat([
@@ -591,7 +648,7 @@ export default class Portfolio extends Component {
     this._sfx && this._sfx("click");
     clearInterval(this._aiT);
     this._aiT = setInterval(function () {
-      i += self._reduce ? words.length : 2;
+      i += self._reduce ? words.length : 1;
       var m = self._st().aiMsgs.slice();
       m[m.length - 1] = { who: "ai", text: words.slice(0, i).join(" ") };
       self.setState({ aiMsgs: m });
@@ -608,7 +665,7 @@ export default class Portfolio extends Component {
     var cur = (
       this._st().termLines || [
         {
-          t: "shivam.os — type “help” to see commands. Tab completes, ↑ ↓ browse history.",
+          t: messages.terminalIntro,
           c: "#8E8E9C",
         },
       ]
@@ -666,7 +723,7 @@ export default class Portfolio extends Component {
         });
         if (m.length === 1) this.setState({ termInput: m[0] + " " });
         else if (m.length > 1)
-          this._termPrint([{ t: m.join("   "), c: "#8E8E9C" }]);
+          this._termPrint([{ t: m.join(messages.tabSpace), c: "#8E8E9C" }]);
       } else if (parts[0] === "open") {
         var rest = parts.slice(1).join(" ").toLowerCase();
         var pm = KB.projects.filter(function (p) {
@@ -682,7 +739,7 @@ export default class Portfolio extends Component {
                 .map(function (p) {
                   return p.id;
                 })
-                .join("   "),
+                .join(messages.completionSpace),
               c: "#8E8E9C",
             },
           ]);
@@ -704,29 +761,29 @@ export default class Portfolio extends Component {
     }
     if (c0 === "help") {
       [
-        "about · whoami    who Shivam is",
-        "projects · ls     list projects",
-        "open <name|#>     open a project (Tab completes)",
-        "skills · stack    technical and soft skills",
-        "experience        career path",
-        "resume            open + download the resume",
-        "contact · email   get in touch (email copies)",
-        "ask <question>    ask the portfolio assistant",
-        "sound · perf      toggle sound · render info",
-        "clear · history · exit",
+        messages.helpAbout,
+        messages.helpProjects,
+        messages.helpOpen,
+        messages.helpSkills,
+        messages.helpExperience,
+        messages.helpResume,
+        messages.helpContact,
+        messages.helpAsk,
+        messages.helpSound,
+        messages.helpHistory,
       ].forEach(function (l) {
         P(l, "#B4B4C2");
       });
-      P("There are a few hidden commands too.", "#8E8E9C");
+      P(messages.hiddenHint, "#8E8E9C");
     } else if (c0 === "about" || c0 === "whoami") P(answerQ("about"));
     else if (c0 === "projects" || c0 === "ls") {
       KB.projects.forEach(function (p, i) {
         P(
-          i + 1 + ". " + p.name + "  —  " + p.stack,
+          i + 1 + ". " + p.name + messages.projectDivider + p.stack,
           i < 3 ? "#ECECF1" : "#B4B4C2",
         );
       });
-      P("Try: open physio", "#8E8E9C");
+      P(messages.openExample, "#8E8E9C");
     } else if (c0 === "open") {
       var a = arg.toLowerCase(),
         n = parseInt(a, 10);
@@ -735,26 +792,23 @@ export default class Portfolio extends Component {
         : KB.projects.filter(function (x) {
             return x.id === a || x.name.toLowerCase().indexOf(a) > -1;
           })[0];
-      if (!p)
-        P(
-          "No project matches “" + arg + "”. Type projects to list them.",
-          "#ff9b9b",
-        );
+      if (!p) P(messages.noMatch + arg + messages.listHint, "#ff9b9b");
       else if (["physio", "athlete", "fluid"].indexOf(p.id) > -1) {
-        P("Opening the " + p.name + " case study…");
+        P(messages.opening + p.name + messages.caseStudy);
         setTimeout(function () {
           self.setState({ termOpen: false });
           self._openCase(p.id);
         }, 250);
       } else {
         P(p.name + " — " + p.desc);
-        P("Its live demo is in More projects. Scrolling there…", "#8E8E9C");
+        P(messages.moreProjects, "#8E8E9C");
         setTimeout(function () {
           var el = self._doc().getElementById("more-projects");
           if (el) {
             self.setState({ termOpen: false });
             if (self._lenis) self._lenis.scrollTo(el);
-            else el.scrollIntoView({ behavior: "smooth" });
+            else
+              el.scrollIntoView({ behavior: self._reduce ? "auto" : "smooth" });
           }
         }, 400);
       }
@@ -762,46 +816,41 @@ export default class Portfolio extends Component {
       Object.keys(KB.skills).forEach(function (k) {
         P(k + ": " + KB.skills[k]);
       });
-      P("Soft skills: " + KB.soft, "#B4B4C2");
+      P(messages.softSkills + KB.soft, "#B4B4C2");
     } else if (c0 === "experience") {
-      P("[START] — Present   Full-stack & GenAI Developer · Fluid AI");
-      P("2023 — [END]        Freelance Web Developer");
-      P("[YEAR] — [YEAR]     [YOUR DEGREE] · [YOUR COLLEGE]", "#8E8E9C");
+      P(messages.currentJob);
+      P(messages.freelance);
+      P(messages.education, "#8E8E9C");
     } else if (c0 === "resume") {
-      P("Opening the resume in a new tab and downloading it…");
+      P(messages.resumeOpening);
       try {
         this._doc().querySelector("header a[download]").click();
       } catch (x) {}
     } else if (c0 === "contact") {
-      P("Email  " + KB.email);
-      P("Phone  " + KB.phone);
-      P("Tip: type email to copy the address.", "#8E8E9C");
+      P(messages.email + KB.email);
+      P(messages.phone + KB.phone);
+      P(messages.copyTip, "#8E8E9C");
     } else if (c0 === "email") {
-      this._copy(KB.email, "Email copied to clipboard");
-      P(KB.email + "  (copied)");
+      this._copy(KB.email, messages.copiedEmail);
+      P(KB.email + messages.copied);
     } else if (c0 === "ask")
-      P(
-        arg
-          ? answerQ(arg)
-          : "Usage: ask <question>. For example: ask what does he do at Fluid AI",
-        arg ? "#ECECF1" : "#8E8E9C",
-      );
+      P(arg ? answerQ(arg) : messages.askUsage, arg ? "#ECECF1" : "#8E8E9C");
     else if (c0 === "perf") {
       var q = this._quality || {};
       P(
-        "Render tier: " +
+        messages.renderTier +
           (q.name || "unknown") +
-          " · pixel ratio " +
+          messages.pixelRatio +
           (q.dpr || 1).toFixed(2) +
           " · " +
-          (q.fps ? Math.round(q.fps) + " fps" : "measuring…"),
+          (q.fps ? Math.round(q.fps) + " fps" : messages.measuring),
       );
     } else if (c0 === "sound") {
       this._toggleSound && this._toggleSound();
-      P("Sound " + (!this._st().sound ? "on" : "off") + ".");
+      P(messages.sound + (!this._st().sound ? "on" : "off") + ".");
     } else if (c0 === "history") {
       (this._hist || []).slice(-15).forEach(function (h, i) {
-        P(i + 1 + "  " + h, "#B4B4C2");
+        P(i + 1 + messages.historySpace + h, "#B4B4C2");
       });
     } else if (c0 === "clear") {
       this.setState({ termLines: [] });
@@ -810,41 +859,46 @@ export default class Portfolio extends Component {
       this.setState({ termOpen: false });
       return;
     } else if (cmd.toLowerCase() === "sudo hire shivam") {
-      P("[sudo] permission granted. Excellent decision.", "#2EE6F6");
-      P("Opening contact…");
+      P(messages.sudoGranted, "#2EE6F6");
+      P(messages.openingContact);
       setTimeout(function () {
         self.setState({ termOpen: false });
         var el = self._doc().getElementById("contact");
         if (el) {
           if (self._lenis) self._lenis.scrollTo(el);
-          else el.scrollIntoView({ behavior: "smooth" });
+          else
+            el.scrollIntoView({ behavior: self._reduce ? "auto" : "smooth" });
         }
       }, 600);
-    } else if (c0 === "sudo")
-      P("Nice try. Only one sudo command works here.", "#ff9b9b");
+    } else if (c0 === "sudo") P(messages.sudoDenied, "#ff9b9b");
     else if (c0 === "coffee") {
       [
-        "   ( (",
-        "    ) )",
-        "  ........",
-        "  |      |]",
-        "  \\      /",
-        "   `----´",
+        messages.steam1,
+        messages.steam2,
+        messages.cupTop,
+        messages.cupBody,
+        messages.cupBase,
+        messages.cupBottom,
       ].forEach(function (l) {
         P(l, "#d7ad7c");
       });
-      P("Brewing… this portfolio runs on it.", "#8E8E9C");
+      P(messages.brewing, "#8E8E9C");
     } else if (c0 === "hello" || c0 === "hi" || c0 === "hey")
-      P("Hey! 👋 Type help to look around.".replace(" 👋", ""));
-    else if (cmd === "rm -rf /") P("Not today.", "#ff9b9b");
-    else if (cmd === "42")
-      P(
-        "The answer to life, the universe and everything. Also a good number of commits.",
-        "#B4B4C2",
-      );
-    else P("Command not found: " + c0 + ". Type help.", "#ff9b9b");
+      P(messages.hello.replace(" 👋", ""));
+    else if (cmd === "rm -rf /") P(messages.refused, "#ff9b9b");
+    else if (cmd === "42") P(messages.answer42, "#B4B4C2");
+    else P(messages.missingCommand + c0 + messages.typeHelp, "#ff9b9b");
     this._termPrint(out);
     this._sfx && this._sfx("tick");
+  }
+  componentDidUpdate(prevProps, prev) {
+    if (
+      prev.menuOpen &&
+      !this.state.menuOpen &&
+      !this.state.aiOpen &&
+      !this.state.termOpen
+    )
+      this.menuButton.current?.focus({ preventScroll: true });
   }
   componentDidMount() {
     var self = this;
@@ -876,11 +930,18 @@ export default class Portfolio extends Component {
     }
     const onKey = (e) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      if(this.state.cs) this._closeCase(); else if(this.state.menuOpen) this._h.closeMenu(); else if (this.state.mapFull) this._h.toggleMap();
+      if (this.state.cs) this._closeCase();
+      else if (this.state.menuOpen) this._h.closeMenu();
+      else if (this.state.mapFull) this._h.toggleMap();
       else if (this.state.termOpen || this.state.aiOpen)
         this.setState({ termOpen: false, aiOpen: false });
     };
-    const onBack = () => { if(this.state.cs && !history.state?.portfolioCase) this._closeCase(); }; window.addEventListener("popstate",onBack); this._cleanups.push(()=>window.removeEventListener("popstate",onBack)); document.addEventListener("keydown", onKey);
+    const onBack = () => {
+      if (this.state.cs && !history.state?.portfolioCase) this._closeCase();
+    };
+    window.addEventListener("popstate", onBack);
+    this._cleanups.push(() => window.removeEventListener("popstate", onBack));
+    document.addEventListener("keydown", onKey);
     this._cleanups.push(() => {
       document.removeEventListener("keydown", onKey);
       this._lockPage(false);
@@ -904,6 +965,7 @@ export default class Portfolio extends Component {
     this.setState({ loadPct: 100 });
     var gs = this._gsap;
     var tl = gs.timeline({ onComplete: finish });
+    this._cleanups.push(() => tl.kill());
     tl.to(
       L.querySelectorAll("[data-ld-fade]"),
       {

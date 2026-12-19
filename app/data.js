@@ -730,7 +730,8 @@ export const answerQ = function (q) {
       )
         sc += k.length > 4 ? 2 : 1;
     });
-    if (sc > bestScore) {
+    // A named topic should win a tie with the general introduction.
+    if (sc > bestScore || (sc === bestScore && best === QA[0])) {
       bestScore = sc;
       best = e;
     }
@@ -881,3 +882,131 @@ export const EDGES = [
   ["three", "js"],
   ["node", "js"],
 ];
+
+export const moreProjects = [
+  {
+    category: copy.Projects.item04WebApp,
+    title: copy.Projects.NykaaClone,
+    description: copy.Projects.ACollaborativeStorefrontForBrowsin,
+    stack: copy.Projects.HTMLCSSJavaScript,
+    demo: links.nykaaDemo,
+    code: links.nykaaCode,
+  },
+  {
+    category: copy.Projects.item05Interactive,
+    title: copy.Projects.HypergroVideoPlayer,
+    description: copy.Projects.ACustomizableVideoPlayerWithIntera,
+    stack: copy.Projects.ReactTypeScriptRedux,
+    demo: links.hypergroDemo,
+    code: links.hypergroCode,
+  },
+  {
+    category: copy.Projects.item06WebApp,
+    title: copy.Projects.CityWeatherForecast,
+    description: copy.Projects.ChooseACityAndExploreItsThreeDayFo,
+    stack: copy.Projects.React,
+    demo: links.weatherDemo,
+    code: links.weatherCode,
+  },
+  {
+    category: copy.Projects.item07WebApp,
+    title: copy.Projects.AgricultureFarm,
+    description: copy.Projects.AResponsiveWebsiteForAnAgricultura,
+    stack: copy.Projects.ResponsiveWebsite,
+    demo: links.farmDemo,
+    code: links.farmCode,
+  },
+  {
+    category: copy.Projects.item08WebApp,
+    title: copy.Projects.DisneyClone,
+    description: copy.Projects.AResponsiveRecreationOfAStreamingB,
+    stack: copy.Projects.ResponsiveWebsite,
+    demo: links.disneyDemo,
+    code: links.disneyCode,
+  },
+  {
+    category: copy.Projects.item09WebApp,
+    title: copy.Projects.DestinClone,
+    description: copy.Projects.ATravelWebsiteForExploringABeachDe,
+    stack: copy.Projects.ResponsiveWebsite,
+    demo: links.destinDemo,
+    code: links.destinCode,
+  },
+];
+
+export const messages = {
+  assistantIntro:
+    "Hi! Ask me anything about Shivam’s work, projects, skills or how to reach him. I answer only from this portfolio.",
+  askWork: "What does Shivam do at Fluid AI?",
+  askPhysio: "Tell me about PhysioFlow",
+  askStack: "What’s his tech stack?",
+  askContact: "How can I contact him?",
+  terminalIntro:
+    "shivam.os — type “help” to see commands. Tab completes, ↑ ↓ browse history.",
+  soundOn: "Sound on",
+  soundOff: "Sound off",
+  pickNode: "Pick a node",
+  mapTitle: "Neural map",
+  mapHelp:
+    "Projects, technologies and roles, connected the way they are used. Click any node to pin it and see what it uses; click empty space to clear. Drag to rotate.",
+  closeMap: "Close map",
+  fullScreen: "Full screen",
+  closeMenu: "Close menu",
+  openMenu: "Open menu",
+  copiedEmail: "Email copied to clipboard",
+  enquiry: "Portfolio enquiry",
+  draftOpened: "Draft opened in your email app",
+  pipeline: "Here’s the order pipeline as a diagram:",
+  tabSpace: "   ",
+  completionSpace: "   ",
+  helpAbout: "about · whoami    who Shivam is",
+  helpProjects: "projects · ls     list projects",
+  helpOpen: "open <name|#>     open a project (Tab completes)",
+  helpSkills: "skills · stack    technical and soft skills",
+  helpExperience: "experience        career path",
+  helpResume: "resume            open + download the resume",
+  helpContact: "contact · email   get in touch (email copies)",
+  helpAsk: "ask <question>    ask the portfolio assistant",
+  helpHistory: "clear \u00b7 history \u00b7 exit",
+  helpSound: "sound · perf      toggle sound · render info",
+  hiddenHint: "There are a few hidden commands too.",
+  projectDivider: "  —  ",
+  openExample: "Try: open physio",
+  noMatch: "No project matches “",
+  listHint: "”. Type projects to list them.",
+  opening: "Opening the ",
+  caseStudy: " case study…",
+  moreProjects: "Its live demo is in More projects. Scrolling there…",
+  softSkills: "Soft skills: ",
+  currentJob: "[START] — Present   Full-stack & GenAI Developer · Fluid AI",
+  freelance: "2023 — [END]        Freelance Web Developer",
+  education: "[YEAR] — [YEAR]     [YOUR DEGREE] · [YOUR COLLEGE]",
+  resumeOpening: "Opening the resume in a new tab and downloading it…",
+  email: "Email  ",
+  phone: "Phone  ",
+  copyTip: "Tip: type email to copy the address.",
+  copied: "  (copied)",
+  askUsage:
+    "Usage: ask <question>. For example: ask what does he do at Fluid AI",
+  renderTier: "Render tier: ",
+  pixelRatio: " · pixel ratio ",
+  measuring: "measuring…",
+  sound: "Sound ",
+  historySpace: "  ",
+  sudoGranted: "[sudo] permission granted. Excellent decision.",
+  openingContact: "Opening contact…",
+  sudoDenied: "Nice try. Only one sudo command works here.",
+  steam1: "   ( (",
+  steam2: "    ) )",
+  cupTop: "  ........",
+  cupBody: "  |      |]",
+  cupBase: "  \\      /",
+  cupBottom: "   `----´",
+  brewing: "Brewing… this portfolio runs on it.",
+  hello: "Hey! 👋 Type help to look around.",
+  refused: "Not today.",
+  answer42:
+    "The answer to life, the universe and everything. Also a good number of commits.",
+  missingCommand: "Command not found: ",
+  typeHelp: ". Type help.",
+};

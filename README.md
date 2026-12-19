@@ -1,44 +1,30 @@
-# Responsive Portfolio
+﻿# Shivam Swami portfolio
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+Use Node.js 22. Run `npm ci` and `npm run dev`, then open http://localhost:3000. The first build needs network access for the Google fonts. Next.js serves the downloaded fonts locally.
 
-## Description
+Run `npm run lint`, `npm run typecheck`, and `npm run build` before release. The production export goes into `out/`. For GitHub Pages, select GitHub Actions under Settings > Pages. The workflow deploys on pushes to master or on manual runs.
 
-Welcome to my responsive portfolio! This web application showcases my skills and projects as a full-stack web developer. Built using HTML, CSS, and JavaScript, the portfolio is designed to be accessible and visually appealing on various devices.
+## Editing the site
 
-## Table of Contents
+- `app/layout.jsx` defines fonts, metadata and the no-script contact fallback.
+- `app/page.jsx` renders the client portfolio. `app/portfolio.jsx` handles state, keyboard controls, the mail draft, assistant, terminal and case studies.
+- `app/sections.jsx` contains the React sections. `app/globals.css` holds responsive styles and motion preferences.
+- `app/experience.js` initializes the Three.js canvases, scroll story, input, audio and transitions on the client. The map and project models initialize as they approach the viewport.
+- `app/data.js` holds portfolio content, assistant knowledge, terminal messages, map connections, images and links. The GitHub counts are a static snapshot from the reference.
+- `public/Shivam_Swami_Resume.pdf` is the resume used by all download controls.
 
-- [Features](#features)
-- [Projects](#projects)
-- [Contact](#contact)
-- [Resume](#resume)
-- [Skills](#skills)
-- [License](#license)
+The contact form opens a prefilled draft in the visitor's mail app. The visitor sends it there. The assistant answers from the local knowledge base. Neither feature requires server credentials.
 
-## Features
+## Content checklist
 
-- **Responsive Design:** The portfolio is crafted to provide a seamless user experience across devices of all sizes, from desktops to smartphones.
-  
-- **Project Showcase:** View my latest projects, both collaborative and individual. Each project comes with details about its purpose, technologies used, and the collaborators involved.
+Edit `app/data.js`. Repeated placeholder text may need distinct values for different projects.
 
-- **Contact Section:** Connect with me! The contact section provides multiple ways to reach out, including email and social media links.
+- [ ] In About and the terminal messages, replace [START] for Fluid AI and [END] for freelance work. Fill in both education years, [YOUR DEGREE] and [YOUR COLLEGE].
+- [ ] Replace [YOUR ROLE] and [YEAR] separately for PhysioFlow and Calisthenics Athlete OS.
+- [ ] Write Challenges & learnings for each featured project. Keep confidential Fluid AI details out of the FluidGPT notes.
+- [ ] Put images under `public/`, set the seven `pictures` paths beginning with / and update alt text. The slots are portrait, physioHero, anatomy, dashboard, athleteHero, formCoach and planner.
+- [ ] Replace profile links for GitHub, LinkedIn, Instagram and X / Twitter.
+- [ ] Add demo and source URLs for PhysioFlow and Athlete OS. Add demo and case study URLs for FluidGPT.
+- [ ] Add demo and code URLs for Nykaa clone, Hypergro video player, City weather forecast, Agriculture Farm, Disney+ clone and Destin clone.
 
-- **Resume Download:** Download my resume directly from the portfolio to get a comprehensive overview of my skills, experience, and education.
-
-- **Skills Overview:** Explore a snapshot of my technical expertise, including frontend technologies (HTML, CSS, JavaScript), backend frameworks (Node.js), databases (MongoDB), and more.
-
-## Projects
-
-Explore a diverse range of projects, each highlighting specific skills and technologies. Collaborative projects showcase teamwork and coordination, while individual projects reflect my independent problem-solving capabilities.
-
-## Contact
-
-Have questions or want to collaborate? Reach out to me via email at [shivamswami8899@gmail.com](mailto:shivamswami8899@gmail.com). You can also connect with me on [LinkedIn]([https://www.linkedin.com/in/your-linkedin](https://www.linkedin.com/in/shivam-swami-945473247/)) and [Twitter]([https://twitter.com/your-twitter](https://twitter.com/meshivam07)).
-
-## Resume
-
-Download my resume [here](link-to-your-resume) for an in-depth look at my professional journey, achievements, and skills.
-
-## Skills
-
-Get a quick overview of my technical skills, covering frontend and backend technologies, version control systems, and collaborative platforms.
+The 22 URL fields in `links` feed 28 placements. Each placeholder remains # until a destination is provided.

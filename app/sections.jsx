@@ -1,6 +1,15 @@
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import Image from "next/image";
-import { profile, copy, links, pictures, resumeFile } from "./data";
+import {
+  moreProjects,
+  mapNodes,
+  EDGES,
+  profile,
+  copy,
+  links,
+  pictures,
+  resumeFile,
+} from "./data";
 function Picture({ slot }) {
   return slot.src ? (
     <Image
@@ -25,7 +34,7 @@ export function Navigation({ v }) {
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
           background: "rgba(6, 6, 8, 0.62)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
+          boxShadow: "inset 0 -1px rgba(255, 255, 255, 0.07)",
         }}
       >
         <nav
@@ -154,6 +163,7 @@ export function Navigation({ v }) {
             </a>
             <button
               type={"button"}
+              ref={v.menuButton}
               className={"nav-burger dock-btn"}
               onClick={v.toggleMenu}
               aria-expanded={v.menuOpen}
@@ -549,7 +559,7 @@ export function Drawer({ v }) {
     </>
   );
 }
-export function Hero({ v }) {
+export const Hero = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "heroRef"|"resumeUrl"|"openResume">} v */ function Hero(v) {
   return (
     <>
       <section
@@ -558,7 +568,7 @@ export function Hero({ v }) {
         style={{
           position: "relative",
           minHeight: "min(900px, 100svh)",
-          marginTop: "calc(-1 * var(--navh) - 1px)",
+          marginTop: "calc(-1 * var(--navh))",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
@@ -759,8 +769,8 @@ export function Hero({ v }) {
       </section>
     </>
   );
-}
-export function Marquee() {
+});
+export const Marquee = memo(function Marquee() {
   return (
     <>
       <div
@@ -1018,8 +1028,8 @@ export function Marquee() {
       </div>
     </>
   );
-}
-export function About({ v }) {
+});
+export const About = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "tlPrev"|"tlNext">} v */ function About(v) {
   return (
     <>
       <section
@@ -1140,7 +1150,7 @@ export function About({ v }) {
                   textWrap: "balance",
                 }}
               >
-                {copy.About.FromFullStackDevelopmentToGenAIIBu}
+                {copy.About.FromFullStackDevelopmentToGenAIIBu}{" "}
                 <span style={{ color: "#2ee6f6" }}>
                   {copy.About.peopleMeetAI}
                 </span>
@@ -1606,8 +1616,8 @@ export function About({ v }) {
       </section>
     </>
   );
-}
-export function Skills({ v }) {
+});
+export const Skills = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "mapClass"|"mapWheel"|"ecoRef"|"ecoKind"|"ecoName"|"ecoDesc"|"toggleMap"|"mapLabel">} v */ function Skills(v) {
   return (
     <>
       <section
@@ -1718,6 +1728,27 @@ export function Skills({ v }) {
                   display: "block",
                 }}
               />
+              <dl className="map-fallback">
+                {mapNodes.map((node) => (
+                  <Fragment key={node.id}>
+                    <dt>{node.label}</dt>
+                    <dd>
+                      {node.desc}{" "}
+                      {mapNodes
+                        .filter((other) =>
+                          EDGES.some(
+                            (edge) =>
+                              edge.includes(node.id) &&
+                              edge.includes(other.id) &&
+                              other !== node,
+                          ),
+                        )
+                        .map((other) => other.label)
+                        .join(", ")}
+                    </dd>
+                  </Fragment>
+                ))}
+              </dl>
               <div
                 className={"eco-info"}
                 style={{
@@ -2381,7 +2412,7 @@ export function Skills({ v }) {
       </section>
     </>
   );
-}
+});
 export function Projects({ v }) {
   return (
     <>
@@ -2395,7 +2426,6 @@ export function Projects({ v }) {
             style={{
               position: "sticky",
               top: "var(--navh)",
-              minHeight: "520px",
               overflow: "hidden",
               background:
                 "radial-gradient( 70% 70% at 68% 46%, #12131b 0%, #08080b 55%, #060608 100% )",
@@ -3099,7 +3129,7 @@ export function Projects({ v }) {
               style={{
                 position: "absolute",
                 left: "var(--pad)",
-                right: "var(--pad)",
+                right: "var(--rail-end, var(--pad))",
                 bottom: "16px",
                 display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
@@ -3331,600 +3361,108 @@ export function Projects({ v }) {
                 gap: "16px",
               }}
             >
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
+              {moreProjects.map((project) => (
+                <article
+                  key={project.title}
+                  className={"arc-card reveal"}
+                  data-cursor-label={"View"}
                   style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item04WebApp}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.NykaaClone}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.ACollaborativeStorefrontForBrowsin}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.HTMLCSSJavaScript}
-                </span>
-                <div
-                  style={{
+                    padding: "30px",
+                    borderRadius: "26px",
+                    background: "#0b0b10",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
                     display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                    flexDirection: "column",
+                    gap: "16px",
+                    minHeight: "290px",
                   }}
                 >
-                  <a
-                    className={"live-btn"}
-                    href={links.nykaaDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
+                  <span
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "14px",
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#2ee6f6",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.nykaaCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item05Interactive}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.HypergroVideoPlayer}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.ACustomizableVideoPlayerWithIntera}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.ReactTypeScriptRedux}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  }}
-                >
-                  <a
-                    className={"live-btn"}
-                    href={links.hypergroDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
+                    {project.category}
+                  </span>
+                  <h3
+                    className={"arc-name"}
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
+                      margin: "0",
+                      fontFamily: "var(--disp)",
                       fontWeight: "600",
-                      fontSize: "14px",
+                      fontSize: "32px",
+                      letterSpacing: "-0.035em",
+                      lineHeight: "1.05",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.hypergroCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item06WebApp}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.CityWeatherForecast}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.ChooseACityAndExploreItsThreeDayFo}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.React}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  }}
-                >
-                  <a
-                    className={"live-btn"}
-                    href={links.weatherDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
+                    {project.title}
+                  </h3>
+                  <p
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "14px",
+                      margin: "0",
+                      color: "#b4b4c2",
+                      fontSize: "15px",
+                      lineHeight: "1.6",
+                      flex: "1",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.weatherCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item07WebApp}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.AgricultureFarm}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.AResponsiveWebsiteForAnAgricultura}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.ResponsiveWebsite}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  }}
-                >
-                  <a
-                    className={"live-btn"}
-                    href={links.farmDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
+                    {project.description}
+                  </p>
+                  <span
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "14px",
+                      fontFamily: "var(--mono)",
+                      fontSize: "12px",
+                      color: "#8e8e9c",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.farmCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item08WebApp}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.DisneyClone}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.AResponsiveRecreationOfAStreamingB}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.ResponsiveWebsite}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  }}
-                >
-                  <a
-                    className={"live-btn"}
-                    href={links.disneyDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
+                    {project.stack}
+                  </span>
+                  <div
                     style={{
-                      display: "inline-flex",
+                      display: "flex",
                       alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "14px",
+                      gap: "20px",
+                      paddingTop: "16px",
+                      borderTop: "1px solid rgba(255, 255, 255, 0.08)",
                     }}
                   >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.disneyCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
-              <article
-                className={"arc-card reveal"}
-                data-cursor-label={"View"}
-                style={{
-                  padding: "30px",
-                  borderRadius: "26px",
-                  background: "#0b0b10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  minHeight: "290px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#2ee6f6",
-                  }}
-                >
-                  {copy.Projects.item09WebApp}
-                </span>
-                <h3
-                  className={"arc-name"}
-                  style={{
-                    margin: "0",
-                    fontFamily: "var(--disp)",
-                    fontWeight: "600",
-                    fontSize: "32px",
-                    letterSpacing: "-0.035em",
-                    lineHeight: "1.05",
-                  }}
-                >
-                  {copy.Projects.DestinClone}
-                </h3>
-                <p
-                  style={{
-                    margin: "0",
-                    color: "#b4b4c2",
-                    fontSize: "15px",
-                    lineHeight: "1.6",
-                    flex: "1",
-                  }}
-                >
-                  {copy.Projects.ATravelWebsiteForExploringABeachDe}
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--mono)",
-                    fontSize: "12px",
-                    color: "#8e8e9c",
-                  }}
-                >
-                  {copy.Projects.ResponsiveWebsite}
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "20px",
-                    paddingTop: "16px",
-                    borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  }}
-                >
-                  <a
-                    className={"live-btn"}
-                    href={links.destinDemo}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      height: "44px",
-                      padding: "0 18px",
-                      borderRadius: "999px",
-                      background: "#2ee6f6",
-                      color: "#041014",
-                      fontWeight: "600",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {copy.Projects.LiveDemo}
-                    <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
-                  </a>
-                  <a
-                    className={"u-link"}
-                    href={links.destinCode}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {copy.Projects.Code}
-                  </a>
-                </div>
-              </article>
+                    <a
+                      className={"live-btn"}
+                      href={project.demo}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        height: "44px",
+                        padding: "0 18px",
+                        borderRadius: "999px",
+                        background: "#2ee6f6",
+                        color: "#041014",
+                        fontWeight: "600",
+                        fontSize: "14px",
+                      }}
+                    >
+                      {copy.Projects.LiveDemo}
+                      <span aria-hidden={"true"}>{copy.Projects.symbol3}</span>
+                    </a>
+                    <a
+                      className={"u-link"}
+                      href={project.code}
+                      target={"_blank"}
+                      rel={"noopener noreferrer"}
+                      style={{ fontSize: "14px" }}
+                    >
+                      {copy.Projects.Code}
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -3932,7 +3470,7 @@ export function Projects({ v }) {
     </>
   );
 }
-export function Contact({ v }) {
+export const Contact = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "copyEmail"|"sendMessage">} v */ function Contact(v) {
   return (
     <>
       <section
@@ -4009,7 +3547,7 @@ export function Contact({ v }) {
                   textWrap: "balance",
                 }}
               >
-                {copy.Contact.LetSBuildSomethingThat}
+                {copy.Contact.LetSBuildSomethingThat}{" "}
                 <span style={{ color: "#2ee6f6" }}>{copy.Contact.thinks}</span>
               </h2>
               <div
@@ -4324,7 +3862,7 @@ export function Contact({ v }) {
       </section>
     </>
   );
-}
+});
 export function CaseStudy({ v }) {
   return (
     <>
@@ -6964,7 +6502,7 @@ export function Assistant({ v }) {
     </>
   );
 }
-export function Dock({ v }) {
+export const Dock = memo(/** @param {Pick<ReturnType<import("./portfolio").default["renderVals"]>, "toggleAi"|"toggleTerm"|"toggleSound"|"soundLabel"|"soundOn"|"soundOff">} v */ function Dock(v) {
   return (
     <>
       <div
@@ -7078,7 +6616,7 @@ export function Dock({ v }) {
       </div>
     </>
   );
-}
+});
 export function Toast({ v }) {
   return (
     <>
