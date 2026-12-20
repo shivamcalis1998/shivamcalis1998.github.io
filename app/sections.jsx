@@ -571,7 +571,8 @@ export const Hero = memo(
           id={"home"}
           style={{
             position: "relative",
-            minHeight: "min(900px, 100svh)",
+            minHeight: "100svh",
+            paddingTop: "calc(var(--navh) + clamp(150px, 25svh, 220px))",
             marginTop: "calc(-1 * var(--navh))",
             overflow: "hidden",
             display: "flex",

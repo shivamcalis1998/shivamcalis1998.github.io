@@ -685,16 +685,40 @@ function startExperience(els) {
         sph = new T.Sphere(),
         plane = new T.Plane(new T.Vector3(0, 0, 1), 0),
         mWorld = new T.Vector3();
+      const header = doc.querySelector("header");
+      const intro = doc.querySelector("[data-hero-inner]");
+      const name = intro.querySelector("h1");
       sc.onResize = function () {
-        root.scale.setScalar(
-          sc.w <= 860 || sc.aspect < 0.9
-            ? Math.max(0.42, Math.min(0.62, sc.aspect * 0.8))
-            : Math.max(0.5, Math.min(1, sc.aspect * 0.72)),
-        );
-        baseY =
-          sc.w <= 860 || sc.aspect < 0.9 ? (sc.h < 700 ? 1.65 : 1.45) : 0.95;
+        // Keep the entire rotating shell below the navbar, including the
+        // perspective expansion of the vertices nearest the camera.
+        const gap = Math.max(24, Math.min(44, sc.h * 0.045));
+        const fadeStart = header.offsetHeight + gap;
+        sc.canvas.style.setProperty("--galaxy-start", fadeStart + "px");
+        const top = fadeStart + 20;
+        const bottom = intro.offsetTop + (sc.w >= 1200 ? name.offsetTop : 0);
+        const room = Math.max(1, bottom - top);
+        const worldHeight =
+          2 * 9 * Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+        const unitsPerPixel = worldHeight / sc.h;
+        const mobile = sc.w <= 860 || sc.aspect < 0.9;
+        const preferred = mobile
+          ? Math.max(0.42, Math.min(0.62, sc.aspect * 0.8))
+          : Math.max(0.5, Math.min(1, sc.aspect * 0.72));
+        const shellRadius = shellGeo.parameters.radius * 1.06;
+        const scale = Math.min(preferred, (room * unitsPerPixel) / (2 * shellRadius));
+        root.scale.setScalar(scale);
+        const center =
+          top +
+          Math.min(room / 2, (shellRadius * scale) / unitsPerPixel + room * 0.08);
+        baseY = (sc.h / 2 - center) * unitsPerPixel;
         dustMat.uniforms.uPx.value = sc.h * Q.dpr * 1.1;
       };
+      if (window.ResizeObserver) {
+        const layoutObserver = new ResizeObserver(() => sc.resize());
+        layoutObserver.observe(header);
+        layoutObserver.observe(intro);
+        self._cleanups.push(() => layoutObserver.disconnect());
+      }
       sc.pulse = function () {
         pulseT = clockT;
         mat.userData.uniforms.uPulseO.value.copy(
