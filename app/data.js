@@ -119,8 +119,8 @@ export const copy = {
     FromFullStackDevelopmentToGenAIIBu:
       "From full-stack development to GenAI — I build the interfaces where",
     peopleMeetAI: "people meet AI.",
-    IStartedByBuildingResponsiveWebsit:
-      "I started as a freelance full-stack developer. Today I’m a Software Engineer at Fluid AI in Gurugram, where I build chat interfaces and connect AI agents to enterprise data. Splitting our chatbot SDK into smaller modules cut its bundle size by 30% and load time by 40%.",
+    introduction:
+      "Accomplished Internship with 1+ year of experience with projects by acting as developer. Strong communication with teams for development strategies based on industry best practices. Working closely with developers to improve product's functionality.",
     OutsideWorkIShipProductGradeSidePr:
       "Outside work, I built PhysioFlow to help therapists map pain and prescribe exercises, and Calisthenics Athlete OS to help athletes review their form and plan training.",
     item2023: "2023",
@@ -685,7 +685,7 @@ export const QA = [
       "timeline",
       "years",
     ],
-    a: "Shivam freelanced as a full-stack developer from August 2023 to March 2024. In March 2024 he joined Fluid AI in Gurugram as a Software Engineer.",
+    a: "Shivam freelanced as a full-stack developer from August 2023 to March 2024. In March 2024 he joined Fluid AI as a Software Engineer.",
   },
   {
     k: ["education", "degree", "college", "university", "study", "studied"],

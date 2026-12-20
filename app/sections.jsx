@@ -1180,7 +1180,7 @@ export const About = memo(
                   }}
                 >
                   <p style={{ margin: "0" }}>
-                    {copy.About.IStartedByBuildingResponsiveWebsit}
+                    {copy.About.introduction}
                   </p>
                   <p style={{ margin: "0" }}>
                     {copy.About.OutsideWorkIShipProductGradeSidePr}
