@@ -692,9 +692,7 @@ function startExperience(els) {
         // Keep the entire rotating shell below the navbar, including the
         // perspective expansion of the vertices nearest the camera.
         const gap = Math.max(24, Math.min(44, sc.h * 0.045));
-        const fadeStart = header.offsetHeight + gap;
-        sc.canvas.style.setProperty("--galaxy-start", fadeStart + "px");
-        const top = fadeStart + 20;
+        const top = header.offsetHeight + gap;
         const bottom = intro.offsetTop + (sc.w >= 1200 ? name.offsetTop : 0);
         const room = Math.max(1, bottom - top);
         const worldHeight =
@@ -705,8 +703,16 @@ function startExperience(els) {
           ? Math.max(0.42, Math.min(0.62, sc.aspect * 0.8))
           : Math.max(0.5, Math.min(1, sc.aspect * 0.72));
         const shellRadius = shellGeo.parameters.radius * 1.06;
-        const scale = Math.min(preferred, (room * unitsPerPixel) / (2 * shellRadius));
+        const scale = Math.min(
+          preferred,
+          (room * unitsPerPixel) / (2 * shellRadius),
+        );
         root.scale.setScalar(scale);
+        // Let the dust and glow extend past the shell into the navbar gap.
+        // Keep their spread independent of the compact layout's core size.
+        const spread = Math.max(scale, preferred * 0.84) / scale;
+        dust.scale.setScalar(spread);
+        halo.scale.set(8 * spread, 8 * spread, 1);
         const center =
           top +
           Math.min(room / 2, (shellRadius * scale) / unitsPerPixel + room * 0.08);

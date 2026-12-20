@@ -571,15 +571,6 @@ html {
     --rail-end: 258px;
   }
 }
-/* Let the outer dust and glow taper out before the clear navbar gap. */
-[data-scene="hero"] {
-  --galaxy-start: calc(var(--navh) + 24px);
-  mask-image: linear-gradient(
-    to bottom,
-    transparent var(--galaxy-start),
-    black calc(var(--galaxy-start) + 24px)
-  );
-}
 @media (min-width: 861px) and (max-height: 720px) {
   [data-hero-inner] {
     gap: 16px !important;
